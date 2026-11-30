@@ -111,8 +111,6 @@
 
 <img src="https://streak-stats.demolab.com?user=Ruketsu&theme=github-dark-blue&hide_border=true&background=0d1117&date_format=j%20M%5B%20Y%5D&ring=DB61A2&fire=DB61A2&currStreakLabel=DB61A2"/>
 
-<img width="100%" src="https://ghchart.rshah.org/DB61A2/Ruketsu" alt="Contributions"/>
-
 </div>
 
 <div align="center">
