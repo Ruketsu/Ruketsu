@@ -28,8 +28,6 @@
 
 <picture><source media="(max-width: 600px)" srcset="side.en.m.svg"><img src="side.en.svg" width="100%" alt="Side quests: private projects. MC Panel: Minecraft server panel: mods, plugins, worlds, backups. RCON DT2: automatic Dota 2 lobbies for tournaments. TuneBox: local music player for Android. New Year Pack: holiday mob resource pack for Minecraft"></picture>
 
-<div align="center">
+<picture><source media="(max-width: 600px)" srcset="trophies.en.m.svg"><img src="trophies.en.svg" width="100%" alt="Trophies. Sonora released: Player for PC and Android. Dota Meta released: Data updates by itself. Party raid: RAG system built in a team. Translation released: People Playground 1.28"></picture>
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=en&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Achievements: stats"/>
-
-</div>
+<picture><source media="(max-width: 600px)" srcset="inventory.en.m.svg"><img src="inventory.en.svg" width="100%" alt="Inventory: languages in public projects. TypeScript 35%, Kotlin 35%, Rust 22%, CSS 5%, C# 1%, Python 1%"></picture>

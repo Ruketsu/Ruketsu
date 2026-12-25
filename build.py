@@ -43,7 +43,8 @@ T = {
         "say": ["Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск,",
                 "локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android",
                 "и инструменты для игровых серверов и турниров."],
-        "quests": "Задания: проекты", "side": "Побочные задания: приватные проекты", "score": "Достижения: статистика",
+        "quests": "Задания: проекты", "side": "Побочные задания: приватные проекты",
+        "langs": "Инвентарь: языки в публичных проектах", "langs_m": "Инвентарь: языки", "trophies": "Трофеи",
         "lang": "[English]({en}) &nbsp;✦&nbsp; **Русский**",
     },
     "en": {
@@ -56,13 +57,16 @@ T = {
         "say": ["I write Python for ML, data and backends. I work with LLMs: RAG, vector search,",
                 "local models. Together with AI agents I build desktop and Android apps",
                 "and tools for game servers and tournaments."],
-        "quests": "Quests: projects", "side": "Side quests: private projects", "score": "Achievements: stats",
+        "quests": "Quests: projects", "side": "Side quests: private projects",
+        "langs": "Inventory: languages in public projects", "langs_m": "Inventory: languages", "trophies": "Trophies",
         "lang": "**English** &nbsp;✦&nbsp; [Русский]({ru})",
     },
 }
 
 # пиксельные значки заданий
 ICONS = {
+    "star": ("#c58cff", ["....##....", "....##....", "...#oo#...", "####oo####", ".#oooooo#.", "..#oooo#..", "..#oooo#..", ".#oo##oo#.", ".##....##."]),
+    "party": ("#6fb0ff", ["..##...##.", "..##...##.", "..........", ".####.####", ".#oo#.#oo#", ".#oo#.#oo#", ".####.####", "..##...##."]),
     "book": ("#6fb0ff", ["..........", ".####.###.", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#ooo##ooo#", ".########.", "..........."]),
     "note": ("#ff8ae2", ["...######.", "...#oooo#.", "...######.", "...#....#.", "...#....#.", "...#....#.", ".###..###.", "#oo#.#oo#.", "#oo#.#oo#.", ".##...##.."]),
     "chart": ("#a98bff", ["........##", "........##", "....##..##", "....##..##", "....##..##", ".##.##..##", ".##.##..##", ".##.##..##", "..........", "##########"]),
@@ -97,6 +101,17 @@ SIDE = [
     ("RCON DT2", "автосоздание лобби Dota 2 для турниров", "automatic Dota 2 lobbies for tournaments"),
     ("TuneBox", "плеер локальной музыки для Android", "local music player for Android"),
     ("New Year Pack", "новогодний ресурспак мобов для Minecraft", "holiday mob resource pack for Minecraft"),
+]
+
+# доля кода в публичных репозиториях без профиля, %, по данным GitHub на 26.12.2026
+LANGS = [("TypeScript", 35, "#6fb0ff"), ("Kotlin", 35, "#c58cff"), ("Rust", 22, "#ff9b6b"),
+         ("CSS", 5, "#ff8ae2"), ("C#", 1, "#4fe3a0"), ("Python", 1, "#ffd166")]
+# значок, (заголовок и описание) ru и en
+TROPHIES = [
+    ("star", ("Sonora в релизе", "Плеер для ПК и Android"), ("Sonora released", "Player for PC and Android")),
+    ("star", ("Dota Meta в релизе", "Данные обновляются сами"), ("Dota Meta released", "Data updates by itself")),
+    ("party", ("Командный рейд", "RAG-система в команде"), ("Party raid", "RAG system built in a team")),
+    ("flask", ("Русификатор выпущен", "People Playground 1.28"), ("Translation released", "People Playground 1.28")),
 ]
 
 WALK = (".f{visibility:hidden;animation:f .64s linear infinite}.f0{visibility:visible}.f1{animation-delay:-.48s}"
@@ -404,6 +419,41 @@ def side_m(theme, lang):
     return svg(y, box(th, 4, 14, 392, y - 30, t["side"], theme == "newyear", 12) + o, t["side"], "", M)
 
 
+def inventory(theme, lang, mobile=False):
+    """Полоски языков, самая длинная у первого."""
+    th, t, w = THEMES[theme], T[lang], M if mobile else W
+    o, y = "", 52
+    for name, pct, color in LANGS:
+        x, by, n = (22, y + 9, 27) if mobile else (150, y - 12, 47)
+        on = max(1, round(pct / LANGS[0][1] * n))
+        o += text(22 if mobile else 24, y, name, 17 if mobile else 15, color, True)
+        o += text(w - 22, y, f"{pct}%", 16 if mobile else 14, th["soft"], False, "end")
+        o += "".join(rect(x + i * 13, by, 10, 14, color if i < on else th["slot"]) for i in range(n))
+        y += 48 if mobile else 28
+    h = y - (26 if mobile else 22)
+    label = t["langs"] + ". " + ", ".join(f"{n} {p}%" for n, p, _ in LANGS)
+    return svg(h + 18, box(th, 4, 14, w - 8, h, t["langs_m" if mobile else "langs"], theme == "newyear", 6) + o, label, "", w)
+
+
+def trophies(theme, lang, mobile=False):
+    th, t, w = THEMES[theme], T[lang], M if mobile else W
+    o = ""
+    for i, (icon, ru, en) in enumerate(TROPHIES):
+        name, line = ru if lang == "ru" else en
+        x, y = (18, 40 + i * 96) if mobile else (18 + i % 2 * 418, 40 + i // 2 * 96)
+        color, rows = ICONS[icon]
+        o += (f'<rect x="{x}" y="{y}" width="{364 if mobile else 404}" height="84" rx="6" fill="{th["slot"]}" '
+              f'stroke="{color}" stroke-width="1.5" shape-rendering="auto"/>')
+        for j, row in enumerate(rows):
+            for k, c in enumerate(row[:10]):
+                if c != ".":
+                    o += rect(x + 18 + k * 5, y + 18 + j * 5, 5, 5, color if c == "#" else "#fff3d8")
+        o += text(x + 86, y + 37, name, 17 if mobile else 15, th["title"], True) + text(x + 86, y + 61, line, 15 if mobile else 13, th["text"])
+    h = 30 + (len(TROPHIES) if mobile else (len(TROPHIES) + 1) // 2) * 96
+    label = t["trophies"] + ". " + ". ".join(": ".join(ru if lang == "ru" else en) for _, ru, en in TROPHIES)
+    return svg(h + 18, box(th, 4, 14, w - 8, h, t["trophies"], theme == "newyear", 8) + o, label, "", w)
+
+
 def readme(theme, lang, base, links):
     t, ring = T[lang], THEMES[theme]["ring"]
 
@@ -424,8 +474,6 @@ def readme(theme, lang, base, links):
         f'<a href="https://github.com/Ruketsu/{q[2]}/releases"><img alt="{q[4][0]}" src="https://img.shields.io/github/v/release/Ruketsu/{q[2]}'
         f'?include_prereleases&amp;style=flat-square&amp;label={q[4][0].replace(" ", "%20")}&amp;color={ring}"/></a>'
         for q in QUESTS if q[2])
-    streak = (f"https://streak-stats.demolab.com?user=Ruketsu&theme=github-dark-blue&hide_border=true&background=0d1117"
-              f"&locale={lang}&ring={ring}&fire={ring}&currStreakLabel={ring}").replace("&", "&amp;")
     hero_alt = f'{t["name"]}. ' + ". ".join(f"{k}: {v}" for k, v in t["stats"])
     nl = "\n\n"
     return f"""{img("hero", f'{hero_alt}. {stack_alt("manual")}. {stack_alt("agents")}')}
@@ -450,11 +498,9 @@ def readme(theme, lang, base, links):
 
 {img("side", t["side"] + ". " + ". ".join(f"{n}: {ru if lang == 'ru' else en}" for n, ru, en in SIDE))}
 
-<div align="center">
+{img("trophies", t["trophies"] + ". " + ". ".join(": ".join(ru if lang == "ru" else en) for _, ru, en in TROPHIES))}
 
-<img src="{streak}" alt="{t["score"]}"/>
-
-</div>
+{img("inventory", t["langs"] + ". " + ", ".join(f"{n} {p}%" for n, p, _ in LANGS))}
 """
 
 
@@ -478,6 +524,9 @@ def main():
             write(out / f"hero.{lang}.m.svg", hero_m(theme, lang))
             write(out / f"about.{lang}.m.svg", dialog_m(theme, lang, " ".join(t["say"])))
             write(out / f"side.{lang}.m.svg", side_m(theme, lang))
+            for name_, draw in (("inventory", inventory), ("trophies", trophies)):
+                write(out / f"{name_}.{lang}.svg", draw(theme, lang))
+                write(out / f"{name_}.{lang}.m.svg", draw(theme, lang, True))
             for q in QUESTS:
                 write(out / f"quest-{q[0]}.{lang}.m.svg", quest_m(theme, lang, q))
                 write(out / f"quest-{q[0]}.{lang}.svg", quest(theme, lang, q))

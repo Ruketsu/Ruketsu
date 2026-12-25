@@ -28,8 +28,6 @@
 
 <picture><source media="(max-width: 600px)" srcset="side.ru.m.svg"><img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"></picture>
 
-<div align="center">
+<picture><source media="(max-width: 600px)" srcset="trophies.ru.m.svg"><img src="trophies.ru.svg" width="100%" alt="Трофеи. Sonora в релизе: Плеер для ПК и Android. Dota Meta в релизе: Данные обновляются сами. Командный рейд: RAG-система в команде. Русификатор выпущен: People Playground 1.28"></picture>
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=C58CFF&amp;fire=C58CFF&amp;currStreakLabel=C58CFF" alt="Достижения: статистика"/>
-
-</div>
+<picture><source media="(max-width: 600px)" srcset="inventory.ru.m.svg"><img src="inventory.ru.svg" width="100%" alt="Инвентарь: языки в публичных проектах. TypeScript 35%, Kotlin 35%, Rust 22%, CSS 5%, C# 1%, Python 1%"></picture>
