@@ -1,4 +1,4 @@
-name: Змейка по сетке вкладов
+name: Кот на сетке вкладов
 
 on:
   schedule:
@@ -6,32 +6,36 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/snake.yml]
+    paths: [.github/workflows/cat.yml, contrib.py]
 
 permissions:
   contents: write
 
 jobs:
-  snake:
+  cat:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          github_user_name: Ruketsu
-          outputs: |
-            dist/snake-classic.svg?color_snake=#f08cc0&color_dots=#1a1a33,#3b2a6b,#6e40c9,#a05fd6,#db61a2
-            dist/snake-newyear.svg?color_snake=#ff5d6c&color_dots=#14223c,#1f5a48,#2f9468,#5be09a,#ffd166
+          persist-credentials: false
+
+      - name: Нарисовать кота
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{user(login:"Ruketsu"){contributionsCollection{contributionCalendar{weeks{contributionDays{weekday contributionLevel}}}}}}' > grid.json
+          python3 contrib.py grid.json out
 
       # картинки лежат в отдельной ветке output одним перезаписываемым коммитом
       - name: Отправить картинки
         env:
           TOKEN: ${{ github.token }}
         run: |
-          test -s dist/snake-classic.svg && test -s dist/snake-newyear.svg
-          mkdir out && cp dist/*.svg out/ && cd out
+          cd out
+          test -s cat-classic.svg && test -s cat-newyear.svg
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -qm "Обновлена змейка"
+          git add . && git commit -qm "Обновлён кот"
           git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}.git" output

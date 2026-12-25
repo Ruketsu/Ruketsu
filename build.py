@@ -46,7 +46,7 @@ T = {
         "name": "Амир Гайсин",
         "role": "Ruketsu · ML-специалист · Python · LLM",
         "greet": "С Новым 2027 годом!",
-        "snake": "Змейка ест квадратики вкладов на GitHub",
+        "cat": "Пиксельный кот сбивает квадратики вкладов на GitHub",
         "about": "Обо мне", "stack": "Стек", "projects": "Проекты", "stats": "Статистика",
         "bullets": [
             "Пишу на **Python**: ML, данные, бэкенд",
@@ -64,7 +64,7 @@ T = {
         "name": "Amir Gaisin",
         "role": "Ruketsu · ML Specialist · Python · LLM",
         "greet": "Happy New Year 2027!",
-        "snake": "Snake eating my GitHub contributions",
+        "cat": "Pixel cat knocking down my GitHub contributions",
         "about": "About", "stack": "Stack", "projects": "Projects", "stats": "Stats",
         "bullets": [
             "Writing **Python** for ML, data and backends",
@@ -180,43 +180,38 @@ def fir(x, base, h, color, lit=False):
     return out
 
 
+# шапка и подвал без фона: цвета текста и снега подстраиваются под светлую тему
+INK = (".t{fill:#fff}.u{fill:#cfdcff}.y{fill:#ffd166}.d1{fill:#f2f7ff}.d2{fill:#a9bde0}"
+       "@media (prefers-color-scheme:light){.t{fill:#1f2328}.u{fill:#4a5878}.y{fill:#b7791f}"
+       ".d1{fill:#d6e3fa}.d2{fill:#b4c8ea}.s{fill:#9db7e4}}")
+
+
 def header(theme, t):
     h = 240
     name, role = escape(t["name"]), escape(t["role"])
-    clip = f'<clipPath id="c"><rect width="{W}" height="{h}" rx="18"/></clipPath>'
     if theme == "newyear":
-        r = random.Random(3)
-        stars = "".join(f'<circle cx="{r.uniform(0, W):.0f}" cy="{r.uniform(30, 150):.0f}" r="{r.uniform(.5, 1.3):.1f}" fill="#fff" opacity="{r.uniform(.3, .8):.1f}"/>' for _ in range(55))
-        flakes, css = snow(W, h, 60, 1)
-        back = "".join(fir(x, b, s, "#1c3f4c") for x, b, s in
-                       ((40, 206, 66), (175, 200, 50), (228, 200, 62), (640, 200, 58), (690, 200, 46), (835, 206, 70)))
-        body = (f'<defs>{clip}<linearGradient id="g" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".6" stop-color="#1b2450"/>'
-                '<stop offset="1" stop-color="#4b3a78"/></linearGradient></defs><g clip-path="url(#c)">'
-                f'<rect width="{W}" height="{h}" fill="url(#g)"/>{stars}'
-                '<circle cx="655" cy="76" r="44" fill="#fff3d0" opacity=".08"/><circle cx="655" cy="76" r="24" fill="#fff3d0"/>'
-                '<circle cx="647" cy="70" r="4" fill="#e6d6a8"/><circle cx="663" cy="83" r="5.5" fill="#e6d6a8"/>'
-                f'{back}<path d="M0 205Q210 178 430 201T860 196V240H0Z" fill="#b9cbea"/>'
-                f'{fir(110, 222, 118, "#1f7a55", True)}{fir(752, 222, 134, "#1f7a55", True)}'
-                '<path d="M0 220Q200 203 430 219T860 212V240H0Z" fill="#f2f7ff"/>'
-                f'{flakes}{garland(W, 8, 5, 13)}'
-                f'<text x="430" y="82" text-anchor="middle" font-size="18" font-weight="600" fill="#ffd166">{escape(t["greet"])}</text>'
-                f'<text x="430" y="130" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">{name}</text>'
-                f'<text x="430" y="161" text-anchor="middle" font-size="18" fill="#d5e2ff">{role}</text></g>')
+        flakes, css = snow(W, h, 50, 1)
+        back = "".join(fir(x, b, s, "#24566a") for x, b, s in
+                       ((52, 221, 58), (178, 204, 48), (226, 202, 60), (640, 203, 56), (688, 204, 45), (822, 223, 58)))
+        body = (f'{flakes}{back}<path class="d2" d="M14 226Q220 182 430 206Q640 184 846 226Z"/>'
+                f'{fir(112, 222, 118, "#1f7a55", True)}{fir(752, 222, 134, "#1f7a55", True)}'
+                '<path class="d1" d="M0 227Q215 206 430 215T860 227Q645 238 430 237T0 227Z"/>'
+                f'{garland(W, 8, 5, 13)}'
+                f'<text class="y" x="430" y="82" text-anchor="middle" font-size="18" font-weight="600">{escape(t["greet"])}</text>'
+                f'<text class="t" x="430" y="130" text-anchor="middle" font-size="44" font-weight="700">{name}</text>'
+                f'<text class="u" x="430" y="161" text-anchor="middle" font-size="18">{role}</text>')
         css += GARLAND_CSS
     else:
-        wave = "Q107 {0} 215 {1}T430 {1}T645 {1}T860 {1}T1075 {1}T1290 {1}T1505 {1}T1720 {1}V240H0Z"
-        body = (f'<defs>{clip}<linearGradient id="g" x2="1" y2="1"><stop stop-color="#141126"/><stop offset="1" stop-color="#241236"/></linearGradient>'
-                '<linearGradient id="w"><stop stop-color="#db61a2"/><stop offset=".5" stop-color="#6e40c9"/><stop offset="1" stop-color="#db61a2"/></linearGradient>'
-                '<radialGradient id="r"><stop stop-color="#db61a2" stop-opacity=".4"/><stop offset="1" stop-color="#db61a2" stop-opacity="0"/></radialGradient>'
-                '<radialGradient id="v"><stop stop-color="#6e40c9" stop-opacity=".55"/><stop offset="1" stop-color="#6e40c9" stop-opacity="0"/></radialGradient></defs>'
-                f'<g clip-path="url(#c)"><rect width="{W}" height="{h}" fill="url(#g)"/>'
-                '<circle cx="120" cy="40" r="210" fill="url(#v)"/><circle cx="760" cy="70" r="220" fill="url(#r)"/>'
-                f'<path class="w" d="M0 196{wave.format(172, 196)}" fill="url(#w)" opacity=".35"/>'
-                f'<path class="w w2" d="M0 210{wave.format(230, 210)}" fill="url(#w)" opacity=".75"/>'
-                f'<text x="430" y="104" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">{name}</text>'
-                f'<text x="430" y="140" text-anchor="middle" font-size="19" fill="#e3d4ff">{role}</text></g>')
+        h = 190
+        line = "M0 {0}Q107 {1} 215 {0}T430 {0}T645 {0}T860 {0}T1075 {0}T1290 {0}T1505 {0}T1720 {0}"
+        body = ('<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x2="860" spreadMethod="repeat"><stop stop-color="#db61a2"/>'
+                '<stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#db61a2"/></linearGradient></defs>'
+                f'<path class="w" d="{line.format(158, 134)}" fill="none" stroke="url(#w)" stroke-width="2" opacity=".45"/>'
+                f'<path class="w w2" d="{line.format(164, 188)}" fill="none" stroke="url(#w)" stroke-width="3" stroke-linecap="round"/>'
+                f'<text class="t" x="430" y="76" text-anchor="middle" font-size="46" font-weight="700">{name}</text>'
+                f'<text class="u" x="430" y="112" text-anchor="middle" font-size="19">{role}</text>')
         css = ".w{animation:w 16s linear infinite}.w2{animation-duration:11s}@keyframes w{to{transform:translateX(-860px)}}"
-    return svg(W, h, body, f'{t["name"]}. {t["role"]}', css)
+    return svg(W, h, body, f'{t["name"]}. {t["role"]}', css + INK)
 
 
 def item(i, lang):
@@ -262,21 +257,17 @@ def card(theme, kind, lang):
 
 
 def footer(theme, t):
-    h = 76
+    h, css = 84, ""
     if theme == "newyear":
-        flakes, css = snow(W, h, 30, 8)
-        body = ('<defs><clipPath id="c"><rect width="860" height="76" rx="18"/></clipPath></defs><g clip-path="url(#c)">'
-                f'<rect width="{W}" height="{h}" fill="#141d3d"/>{fir(60, 66, 44, "#1f7a55")}{fir(98, 68, 32, "#1c5f4c")}'
-                f'{fir(800, 66, 44, "#1f7a55")}{fir(762, 68, 32, "#1c5f4c")}'
-                f'<path d="M0 64Q215 52 430 63T860 60V76H0Z" fill="#f2f7ff"/>{flakes}')
-        y, col = 37, "#ffe9b8"
+        flakes, css = snow(W, h, 24, 8)
+        body = (f'{flakes}{fir(70, 72, 44, "#1f7a55")}{fir(108, 72, 32, "#24566a")}'
+                f'{fir(790, 72, 44, "#1f7a55")}{fir(752, 72, 32, "#24566a")}'
+                '<path class="d1" d="M0 73Q215 60 430 68T860 73Q645 82 430 81T0 73Z"/>')
     else:
-        css = ""
-        body = ('<defs><linearGradient id="g"><stop stop-color="#6e40c9"/><stop offset="1" stop-color="#db61a2"/></linearGradient></defs><g>'
-                f'<rect width="{W}" height="{h}" rx="18" fill="#17122a"/><rect x="330" y="58" width="200" height="3" rx="1.5" fill="url(#g)"/>')
-        y, col = 40, "#e3d4ff"
-    body += f'<text x="430" y="{y}" text-anchor="middle" font-size="17" fill="{col}">{escape(t["foot"])}</text></g>'
-    return svg(W, h, body, t["foot"], css)
+        body = ('<defs><linearGradient id="g"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#db61a2"/></linearGradient></defs>'
+                '<rect x="330" y="58" width="200" height="3" rx="1.5" fill="url(#g)"/>')
+    body += f'<text class="u" x="430" y="40" text-anchor="middle" font-size="17">{escape(t["foot"])}</text>'
+    return svg(W, h, body, t["foot"], css + INK)
 
 
 def readme(theme, lang, base, links):
@@ -337,7 +328,7 @@ def readme(theme, lang, base, links):
 
 ## {ic["stats"]} {t["stats"]}
 
-<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/snake-{theme}.svg" width="100%" alt="{t["snake"]}"/>
+<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-{theme}.svg" width="100%" alt="{t["cat"]}"/>
 
 <div align="center">
 
