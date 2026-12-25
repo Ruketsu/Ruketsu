@@ -175,26 +175,70 @@ def flakes(w, h, n, seed=3):
     return o, f".w{{opacity:.45;animation:w linear infinite}}@keyframes w{{to{{transform:translate(14px,{h:g}px)}}}}@media (prefers-reduced-motion:reduce){{.w{{display:none}}}}"
 
 
-def fir(x, base, h):
-    """Неоновая ёлка."""
-    pts = [(x, base - h)]
-    for k in range(1, 4):
-        half, y = h * .13 * k + 2, base - h + h * .28 * k
-        pts += [(x + half, y), (x + half * .5, y)]
-    left = [(2 * x - a, b) for a, b in pts[:0:-1]]
-    d = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts + left)
-    o = "".join(f'<polygon points="{d}" fill="{f}" stroke="#4fe3a0" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}"/>'
-                for sw, op, f in ((7, .12, "none"), (4, .25, "none"), (1.6, 1, "#06231a")))
-    o += rect(x - 1.5, base - h * .16, 3, h * .16, "#c98a4b")
-    for i, (dx, k) in enumerate(((-2, .3), (3, .45), (-4, .58), (5, .72), (0, .78))):
-        o += f'<circle class="b" style="animation-delay:-{i * .5:.1f}s" cx="{x + dx}" cy="{base - h + h * k:.1f}" r="1.6" fill="{BULBS[i]}"/>'
-    return f'<g shape-rendering="auto">{o}<circle cx="{x}" cy="{base - h}" r="5" fill="#ffd166" opacity=".3"/><circle cx="{x}" cy="{base - h}" r="2.2" fill="#ffd166"/></g>'
+def pixels(px, x0, y0, size):
+    """Пиксели из словаря (x, y): цвет, соседние одного цвета сливаются в полоску."""
+    o, seen = "", set()
+    for x, y in sorted(px, key=lambda q: (q[1], q[0])):
+        if (x, y) in seen:
+            continue
+        w = 1
+        while px.get((x + w, y)) == px[x, y]:
+            seen.add((x + w, y))
+            w += 1
+        o += rect(x0 + x * size, y0 + y * size, w * size, size, px[x, y])
+    return o
 
 
-HAT = "".join(f'<path d="M112 88Q109 75 99 77Q112 66 128 74Q132 80 131 87Z" fill="{f}" stroke="#ff5d7a" stroke-width="{sw}" opacity="{op}"/>'
-              for sw, op, f in ((8, .14, "none"), (4.5, .28, "none"), (1.8, 1, "#3a0a18")))
-HAT = (f'<g shape-rendering="auto">{HAT}<circle cx="98" cy="79" r="6" fill="#fff" opacity=".2"/><circle cx="98" cy="79" r="3.4" fill="#fff"/>'
-       '<rect x="107" y="85" width="28" height="9" rx="4.5" fill="#fff" opacity=".22"/><rect x="109" y="87" width="24" height="5.5" rx="2.7" fill="#fff"/></g>')
+def fir(x, base, tiers, seed):
+    """Пышная пиксельная ёлка: ярусы веток, снег, гирлянда и звезда."""
+    r, px, y = random.Random(seed), {}, 0
+    for t in range(tiers):
+        top, rows = 1 + t * 1.5, 6 + t
+        for k in range(rows):
+            half = round(top + k * (1 + t * .12))
+            for a in range(-half, half + 1):
+                shade = "#2fa873" if a < -half * .35 else "#1b7a54" if a < half * .4 else "#0f5239"
+                px[a, y + k] = shade
+            px[-half, y + k] = px[half, y + k] = "#63f0b0"
+        for a in range(-half, half + 1):   # зубчатый низ яруса
+            if a % 3 == 0:
+                px[a, y + rows] = "#63f0b0" if abs(a) > half - 2 else "#1b7a54"
+            elif a % 3 == 1 and t < tiers - 1:
+                px[a, y + rows] = "#0a3a29"
+        for a in (-half, -half + 1, -half + 2, half - 1, half):   # снег на концах веток
+            px[a, y + rows - 1] = "#ffffff"
+        px[-half + 1, y + rows - 2] = px[half - 1, y + rows - 2] = "#dff2ff"
+        y += rows - 1
+    h = y + 2
+    for k in range(h, h + 3):
+        for a in (-1, 0, 1):
+            px[a, k] = "#8a5a34" if a < 1 else "#5f3c22"
+    size, y0 = 1.5, base - (h + 3) * 1.5
+    o = (f'<ellipse cx="{x}" cy="{y0 + h * .85:g}" rx="{h * .72:g}" ry="{h * .95:g}" fill="url(#fg)" shape-rendering="auto"/>'
+         + pixels(px, x, y0, size))
+    n = 0
+    for k in range(5, h - 2, 4):   # огоньки гирлянды по диагонали
+        inner = [a for a in range(-20, 21) if (a, k) in px]
+        for a in range(inner[0] + 2, inner[-1] - 1, 5):
+            c, yy = BULBS[n % 5], k + round((a - inner[0]) * .18)
+            if (a, yy) in px:
+                o += rect(x + a * size, y0 + yy * size, 3, 3, c, f' class="b" style="animation-delay:-{n % 4 * .6:.1f}s"')
+            n += 1
+    star = {(0, -4): 1, (-1, -3): 1, (0, -3): 1, (1, -3): 1, (-2, -2): 1, (-1, -2): 1, (0, -2): 1, (1, -2): 1, (2, -2): 1, (-1, -1): 1, (0, -1): 1, (1, -1): 1}
+    return (o + f'<circle cx="{x + .75:g}" cy="{y0 - 3:g}" r="11" fill="url(#sg)" shape-rendering="auto"/>'
+            + pixels({k: "#ffd166" for k in star}, x, y0, size))
+
+
+GLOWS = "<defs>" + "".join(
+    f'<radialGradient id="{i}"><stop offset="0" stop-color="{c}" stop-opacity="{o}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
+    for i, c, o in (("fg", "#4fe3a0", .45), ("hg", "#ff4d68", .5), ("sg", "#ffd166", .7))) + "</defs>"
+
+# шапка надета на левое ухо кота
+HAT_ROWS = ["......rrrrr.....", "....rrhhrrrrr...", "...rrhrrrrrrrd..", "..rrrrrrrrrrrd..", ".rrrdrrrrrrrrrd.",
+            "wwwdrrhrrrrrrrd.", "wwwdrhrrrrrrrrdd", "swwdrrrrrrrrrrdd", "..wwwwwwwwwwwwww", "..wwwwwwwwwwwwws", "...ssssssssssss."]
+HAT_COLORS = {"r": "#ff4d68", "h": "#ff9aa8", "d": "#b3243f", "w": "#ffffff", "s": "#c3d6ee"}
+HAT = ('<g transform="rotate(-9 122 92)"><ellipse cx="121" cy="86" rx="27" ry="21" fill="url(#hg)" shape-rendering="auto"/>'
+       + pixels({(i, j): HAT_COLORS[c] for j, row in enumerate(HAT_ROWS) for i, c in enumerate(row) if c != "."}, 105.5, 75, 1.9) + "</g>")
 
 
 def box(th, x, y, w, h, title="", snowy=False, seed=1, lamps=True):
@@ -250,7 +294,7 @@ def portrait(theme):
             o += rect(28 + 3 * r.randrange(67), 47, 2, 2, "#cfd8ff", f' class="s" style="animation-duration:{d:.1f}s;animation-delay:-{r.uniform(0, d):.1f}s"')
         css += ".s{opacity:.8;animation:s linear infinite}@keyframes s{to{transform:translateY(136px)}}"
         o += '<path d="M22 188V176Q50 168 80 175T140 174T196 176T238 172V188Z" fill="#dff2ff" shape-rendering="auto"/>'
-        o += fir(46, 180, 46) + fir(209, 179, 56) + lights(20, 53, 216)
+        o += GLOWS + fir(45, 181, 3, 1) + fir(211, 181, 4, 2) + lights(20, 53, 216)
     return o + neon(22, 44, 216, 144, th["edge"], r=5), css
 
 
