@@ -15,6 +15,7 @@ from contrib import frame
 ROOT = Path(__file__).parent
 STACK = json.loads((ROOT / "stack.json").read_text(encoding="utf-8"))
 W = 860
+M = 400  # ширина картинок для телефона
 FONT = "'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace"
 BULBS = ["#ff5d6c", "#ffd166", "#5be09a", "#6cc8ff", "#d79bff"]
 
@@ -112,8 +113,8 @@ def text(x, y, s, size, fill, bold=False, anchor="start"):
     return f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{weight}>{escape(s)}</text>'
 
 
-def svg(h, body, label, css=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h:g}" width="{W}" height="{h:g}" role="img" '
+def svg(h, body, label, css="", w=W):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h:g}" width="{w}" height="{h:g}" role="img" '
             f'aria-label="{escape(label)}" font-family="{FONT}" shape-rendering="crispEdges"><style>{css}'
             f"@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{body}</svg>\n")
 
@@ -170,14 +171,11 @@ def skills(th, kind, lang, y, ny):
     return box(th, 272, y, 584, h, T[lang][kind], ny, 5 if kind == "manual" else 9) + body, y + h
 
 
-def hero(theme, lang):
-    th, t, ny = THEMES[theme], T[lang], theme == "newyear"
-    a, y = skills(th, "manual", lang, 14, ny)
-    b, bottom = skills(th, "agents", lang, y + 24, ny)
-    o = box(th, 4, 14, 252, bottom - 14, t["hero"], ny, 2) + a + b
-    # сцена с котом
+def portrait(theme):
+    """Сцена с котом."""
+    th, ny = THEMES[theme], theme == "newyear"
     sky = "#0a1024" if ny else "#1b1230"
-    o += rect(22, 44, 216, 144, th["mid"]) + rect(25, 47, 210, 138, sky)
+    o = rect(22, 44, 216, 144, th["mid"]) + rect(25, 47, 210, 138, sky)
     r = random.Random(7)
     for _ in range(16):
         o += rect(25 + 3 * r.randrange(70), 47 + 3 * r.randrange(28), 3, 3, "#ffffff", f' opacity="{r.uniform(.25, .8):.2f}"')
@@ -196,6 +194,16 @@ def hero(theme, lang):
     o += rect(25, 164, 210, 21, "#e8f0ff" if ny else "#4a7a4a") + rect(25, 170, 210, 15, "#c3d3ee" if ny else "#3a6340")
     cat = "".join(frame(n, theme) for n in range(4))
     o += f'<g transform="translate(130 170) scale(1.500)">{cat}</g>'
+    return o, css
+
+
+def hero(theme, lang):
+    th, t, ny = THEMES[theme], T[lang], theme == "newyear"
+    a, y = skills(th, "manual", lang, 14, ny)
+    b, bottom = skills(th, "agents", lang, y + 24, ny)
+    o = box(th, 4, 14, 252, bottom - 14, t["hero"], ny, 2) + a + b
+    pic, css = portrait(theme)
+    o += pic
     o += text(130, 218, t["name"], 19, th["text"], True, "middle")
     y = 246
     if ny:
@@ -219,17 +227,22 @@ def dialog(theme, lang, lines, label):
     return svg(h + 14, o, label, BLINK)
 
 
+def badge(th, icon):
+    color, rows = ICONS[icon]
+    o = rect(20, 20, 60, 60, th["edge"]) + rect(23, 23, 54, 54, th["slot"])
+    for j, row in enumerate(rows):
+        for i, c in enumerate(row[:10]):
+            if c != ".":
+                o += rect(30 + i * 4, 30 + j * 4, 4, 4, color if c == "#" else "#fff3d8")
+    return o
+
+
 def quest(theme, lang, q):
     th = THEMES[theme]
     _, icon, repo, tech, ru, en = q
     name, l1, l2 = ru if lang == "ru" else en
     o = box(th, 4, 4, 852, 96)
-    color, rows = ICONS[icon]
-    o += rect(20, 20, 60, 60, th["edge"]) + rect(23, 23, 54, 54, th["slot"])
-    for j, row in enumerate(rows):
-        for i, c in enumerate(row[:10]):
-            if c != ".":
-                o += rect(30 + i * 4, 30 + j * 4, 4, 4, color if c == "#" else "#fff3d8")
+    o += badge(th, icon)
     o += text(98, 36, name, 17, th["title"], True) + text(98, 60, l1, 13, th["text"]) + text(98, 80, l2, 13, th["soft"])
     x = 838
     for s in reversed(tech):
@@ -253,11 +266,102 @@ def side(theme, lang):
     return svg(h + 18, o, t["side"] + ". " + ". ".join(f"{n}: {ru if lang == 'ru' else en}" for n, ru, en in SIDE))
 
 
+def wrap(s, n):
+    """Перенос строки по n символов."""
+    lines = [""]
+    for word in s.split():
+        if lines[-1] and len(lines[-1]) + 1 + len(word) > n:
+            lines.append("")
+        lines[-1] = f"{lines[-1]} {word}".strip()
+    return lines
+
+
+def slots(th, items, x0, y, right, size, color):
+    """Рамки с названиями, переносятся по ширине."""
+    o, x, lh = "", x0, size + 18
+    for s in items:
+        w = round(len(s) * size * .6 + 16)
+        if x + w > right and x > x0:
+            x, y = x0, y + lh
+        o += rect(x, y, w, lh - 6, color) + rect(x + 2, y + 2, w - 4, lh - 10, th["slot"])
+        o += text(x + w / 2, y + size + 4, s, size, th["text"], False, "middle")
+        x += w + 7
+    return o, y + lh
+
+
+def hero_m(theme, lang):
+    th, t, ny = THEMES[theme], T[lang], theme == "newyear"
+    pic, css = portrait(theme)
+    o = f'<g transform="translate(5 -12) scale(1.5)">{pic}</g>'
+    o += text(200, 306, t["name"], 25, th["text"], True, "middle")
+    y = 344
+    if ny:
+        o += text(200, 334, t["greet"], 18, th["title"], True, "middle")
+        y = 372
+    for k, v in t["stats"]:
+        o += text(26, y, k, 18, th["soft"]) + text(374, y, v, 18, th["text"], True, "end")
+        y += 31
+    o = box(th, 4, 14, 392, y - 24, t["hero"], ny, 2) + o
+    y += 20
+    for kind, seed in (("manual", 5), ("agents", 9)):
+        top, body = y, ""
+        y += 44
+        for row in STACK[kind]:
+            body += text(22, y, row[lang], 17, th[kind], True)
+            part, y = slots(th, [item(i, lang) for i in row["items"]], 22, y + 10, 380, 17, th[kind])
+            body += part
+            y += 22
+        o += box(th, 4, top, 392, y - top - 16, t[kind], ny, seed) + body
+        y += 14
+    return svg(y - 22, o, t["name"], css, M)
+
+
+def dialog_m(theme, lang, s):
+    th, ny = THEMES[theme], theme == "newyear"
+    lines = wrap(s, 34)
+    h = 36 + len(lines) * 27
+    o = box(th, 4, 10, 392, h, "", ny, 3 + len(lines))
+    for i, line in enumerate(lines):
+        o += text(24, 45 + i * 27, line, 17, th["text"])
+    return svg(h + 14, o, s, "", M)
+
+
+def quest_m(theme, lang, q):
+    th = THEMES[theme]
+    name, l1, l2 = q[4] if lang == "ru" else q[5]
+    o = badge(th, q[1])
+    title = wrap(name, 23)
+    for i, line in enumerate(title):
+        o += text(96, (57 if len(title) == 1 else 44) + i * 25, line, 20, th["title"], True)
+    y = 112
+    for s, c in ((l1, th["text"]), (l2, th["soft"])):
+        for line in wrap(s, 35):
+            o += text(20, y, line, 17, c)
+            y += 25
+        y += 4
+    part, y = slots(th, q[3], 20, y - 10, 380, 15, th["mid"])
+    return svg(y + 14, box(th, 4, 4, 392, y + 4) + o + part, f"{name}. {l1} {l2}", "", M)
+
+
+def side_m(theme, lang):
+    th, t = THEMES[theme], T[lang]
+    o, y = "", 54
+    for n, ru, en in SIDE:
+        o += rect(20, y - 13, 14, 14, th["edge"]) + rect(22, y - 11, 10, 10, th["slot"]) + text(44, y, n, 18, th["text"], True)
+        y += 26
+        for line in wrap(ru if lang == "ru" else en, 34):
+            o += text(44 - 24, y, line, 16, th["soft"])
+            y += 23
+        y += 14
+    return svg(y, box(th, 4, 14, 392, y - 30, t["side"], theme == "newyear", 12) + o, t["side"], "", M)
+
+
 def readme(theme, lang, base, links):
     t, ring = T[lang], THEMES[theme]["ring"]
 
     def img(name, alt):
-        return f'<img src="{base}{name}.{lang}.svg" width="100%" alt="{escape(alt)}"/>'
+        return (f'<picture><source media="(max-width: 600px)" srcset="{base}{name}.{lang}.m.svg">'
+                f'<img src="{base}{name}.{lang}.svg" width="100%" alt="{escape(alt)}"></picture>')
 
     def stack_alt(kind):
         rows = (f'{r[lang]}: {", ".join(item(i, lang) for i in r["items"])}' for r in STACK[kind])
@@ -276,6 +380,7 @@ def readme(theme, lang, base, links):
               f"&locale={lang}&ring={ring}&fire={ring}&currStreakLabel={ring}").replace("&", "&amp;")
     hero_alt = f'{t["name"]}. ' + ". ".join(f"{k}: {v}" for k, v in t["stats"])
     nl = "\n\n"
+    cat = f"https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-{theme}"
     return f"""{img("hero", f'{hero_alt}. {stack_alt("manual")}. {stack_alt("agents")}')}
 
 {img("about", " ".join(t["say"]))}
@@ -300,7 +405,7 @@ def readme(theme, lang, base, links):
 
 ## 🏆 {t["score"]}
 
-<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-{theme}.svg" width="100%" alt="{t["cat"]}"/>
+<picture><source media="(max-width: 600px)" srcset="{cat}.m.svg"><img src="{cat}.svg" width="100%" alt="{t["cat"]}"></picture>
 
 <div align="center">
 
@@ -330,7 +435,12 @@ def main():
             write(out / f"about.{lang}.svg", dialog(theme, lang, t["say"], " ".join(t["say"])))
             write(out / f"footer.{lang}.svg", dialog(theme, lang, [t["foot"]], t["foot"]))
             write(out / f"side.{lang}.svg", side(theme, lang))
+            write(out / f"hero.{lang}.m.svg", hero_m(theme, lang))
+            write(out / f"about.{lang}.m.svg", dialog_m(theme, lang, " ".join(t["say"])))
+            write(out / f"footer.{lang}.m.svg", dialog_m(theme, lang, t["foot"]))
+            write(out / f"side.{lang}.m.svg", side_m(theme, lang))
             for q in QUESTS:
+                write(out / f"quest-{q[0]}.{lang}.m.svg", quest_m(theme, lang, q))
                 write(out / f"quest-{q[0]}.{lang}.svg", quest(theme, lang, q))
             write(out / name, readme(theme, lang, "", links))
             if theme == sys.argv[1]:

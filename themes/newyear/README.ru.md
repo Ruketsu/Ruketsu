@@ -1,6 +1,6 @@
-<img src="hero.ru.svg" width="100%" alt="Амир Гайсин. Класс: ML-специалист. Оружие: Python. Магия: LLM и RAG. Напарник: ИИ-агент. Гильдия: Ruketsu. Ищет: стажировку. Навыки: без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM. Навыки: с ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
+<picture><source media="(max-width: 600px)" srcset="hero.ru.m.svg"><img src="hero.ru.svg" width="100%" alt="Амир Гайсин. Класс: ML-специалист. Оружие: Python. Магия: LLM и RAG. Напарник: ИИ-агент. Гильдия: Ruketsu. Ищет: стажировку. Навыки: без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM. Навыки: с ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"></picture>
 
-<img src="about.ru.svg" width="100%" alt="Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск, локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android и инструменты для игровых серверов и турниров."/>
+<picture><source media="(max-width: 600px)" srcset="about.ru.m.svg"><img src="about.ru.svg" width="100%" alt="Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск, локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android и инструменты для игровых серверов и турниров."></picture>
 
 <div align="center">
 
@@ -10,13 +10,13 @@
 
 ## 📜 Задания: проекты
 
-<img src="quest-rag.ru.svg" width="100%" alt="Локальная RAG-система. Командное задание. ИИ-ассистент по документам компании, без облаков. Гибридный поиск, реранкер, ответы с цитатами, доступ по отделам. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"/>
+<picture><source media="(max-width: 600px)" srcset="quest-rag.ru.m.svg"><img src="quest-rag.ru.svg" width="100%" alt="Локальная RAG-система. Командное задание. ИИ-ассистент по документам компании, без облаков. Гибридный поиск, реранкер, ответы с цитатами, доступ по отделам. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"></picture>
 
-<a href="https://github.com/Ruketsu/sonora"><img src="quest-sonora.ru.svg" width="100%" alt="Sonora. Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Общие плейлисты, волна без интернета, живой питомец. Windows и Android. Rust, Tauri 2, Kotlin"/></a>
+<a href="https://github.com/Ruketsu/sonora"><picture><source media="(max-width: 600px)" srcset="quest-sonora.ru.m.svg"><img src="quest-sonora.ru.svg" width="100%" alt="Sonora. Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Общие плейлисты, волна без интернета, живой питомец. Windows и Android. Rust, Tauri 2, Kotlin"></picture></a>
 
-<a href="https://github.com/Ruketsu/dota-meta"><img src="quest-dota-meta.ru.svg" width="100%" alt="Dota Meta. Статистика Dota 2 по патчу и турнирам. Windows и Android. Разбор соперника, драфт, пул героев. Данные обновляются 4 раза в сутки. TypeScript, React, Tauri 2"/></a>
+<a href="https://github.com/Ruketsu/dota-meta"><picture><source media="(max-width: 600px)" srcset="quest-dota-meta.ru.m.svg"><img src="quest-dota-meta.ru.svg" width="100%" alt="Dota Meta. Статистика Dota 2 по патчу и турнирам. Windows и Android. Разбор соперника, драфт, пул героев. Данные обновляются 4 раза в сутки. TypeScript, React, Tauri 2"></picture></a>
 
-<a href="https://github.com/Ruketsu/people-playground-ru"><img src="quest-people-playground-ru.ru.svg" width="100%" alt="People Playground RU. Русификатор People Playground 1.28: интерфейс, предметы, описания. Установщик сам находит игру в Steam. C#, Unity"/></a>
+<a href="https://github.com/Ruketsu/people-playground-ru"><picture><source media="(max-width: 600px)" srcset="quest-people-playground-ru.ru.m.svg"><img src="quest-people-playground-ru.ru.svg" width="100%" alt="People Playground RU. Русификатор People Playground 1.28: интерфейс, предметы, описания. Установщик сам находит игру в Steam. C#, Unity"></picture></a>
 
 <div align="center">
 
@@ -26,11 +26,11 @@
 
 </div>
 
-<img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"/>
+<picture><source media="(max-width: 600px)" srcset="side.ru.m.svg"><img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"></picture>
 
 ## 🏆 Достижения: статистика
 
-<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.svg" width="100%" alt="Пиксельный кот сбивает квадратики вкладов на GitHub"/>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.m.svg"><img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.svg" width="100%" alt="Пиксельный кот сбивает квадратики вкладов на GitHub"></picture>
 
 <div align="center">
 
@@ -38,4 +38,4 @@
 
 </div>
 
-<img src="footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости. Принять в отряд?"/>
+<picture><source media="(max-width: 600px)" srcset="footer.ru.m.svg"><img src="footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости. Принять в отряд?"></picture>

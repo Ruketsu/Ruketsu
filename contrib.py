@@ -68,7 +68,7 @@ def frame(n, theme):
     return f'<g class="f f{n}">{out}</g>'
 
 
-def draw(weeks, theme):
+def draw(weeks, theme, W=W, X0=X0):
     t, r = THEMES[theme], random.Random(2)
     y, far = Y0 - 2, W + 50
     steps = (W + 100) // PX
@@ -76,7 +76,7 @@ def draw(weeks, theme):
         ".f{visibility:hidden;animation:f .64s linear infinite}.f0{visibility:visible}"
         ".f1{animation-delay:-.48s}.f2{animation-delay:-.32s}.f3{animation-delay:-.16s}"
         "@keyframes f{0%,24.9%{visibility:visible}25%,100%{visibility:hidden}}"
-        f".cat{{transform:translate(430px,{y}px);animation:c {LOOP}s steps({steps}) infinite}}"
+        f".cat{{transform:translate({W // 2}px,{y}px);animation:c {LOOP}s steps({steps}) infinite}}"
         f"@keyframes c{{0%{{transform:translate(-50px,{y}px)}}48%{{transform:translate({far}px,{y}px)}}"
         f"48.01%{{transform:translate({far}px,{y}px) scaleX(-1)}}98%,100%{{transform:translate(-50px,{y}px) scaleX(-1)}}}}"
         f".q{{animation:{LOOP}s infinite}}")
@@ -119,6 +119,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
         (out / f"cat-{theme}.svg").write_text(draw(weeks, theme), encoding="utf-8", newline="\n")
+        # для телефона: последние полгода, квадратики крупнее
+        (out / f"cat-{theme}.m.svg").write_text(draw(weeks[-24:], theme, 400, 21), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
