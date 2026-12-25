@@ -1,122 +1,88 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:DB61A2,100:6E40C9&height=140&section=header" width="100%"/>
+<img src="themes/newyear/header.ru.svg" width="100%" alt="Амир Гайсин. Ruketsu · ML-специалист · Python · LLM"/>
 
 <div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&color=E08AB0&center=true&vCenter=true&width=600&lines=%D0%90%D0%BC%D0%B8%D1%80+%D0%93%D0%B0%D0%B9%D1%81%D0%B8%D0%BD+%2F+Ruketsu;Python+Developer+%C2%B7+ML+%C2%B7+LLM;Desktop+Apps+%C2%B7+Game+Servers" alt="Typing SVG" />
-
-<!-- TODO: впиши свой ник в Telegram и раскомментируй
-[![Telegram](https://img.shields.io/badge/Telegram-@your__handle-DB61A2?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/your_handle)
--->
 
 [English](https://github.com/Ruketsu/Ruketsu/blob/main/README.md) &nbsp;✦&nbsp; **Русский**
 
 </div>
 
-## 🌸 Обо мне
+## ❄️ Обо мне
 
-- 🐍 Пишу на **Python**: ML, боты, бэкенд
-- 🦀 Делаю десктопные приложения на **Tauri + Rust + React**
-- 🎮 Делаю инструменты для **игровых серверов** и киберспортивных турниров
-- 🤖 Экспериментирую с **LLM-агентами** и ИИ-конвейерами
+- Пишу на **Python**: ML, данные, бэкенд
+- Работаю с **LLM**: RAG, векторный поиск, локальные модели
+- Вместе с **ИИ-агентами** делаю приложения для ПК и Android
+- Делаю инструменты для **игровых серверов** и турниров
 
-## ⚡ Чем занимаюсь
+## 🎄 Стек
 
-| | Направление | Стек |
-|:-:|------|------|
-| 🧠 | **ML** — ранжирование, табличные модели, признаки | LightGBM · CatBoost · polars · NumPy |
-| 🖥️ | **Десктоп и мобильные** — приложения для Windows и Android | Tauri 2 · Rust · React · TypeScript · Flutter |
-| 🎮 | **Игровые серверы** — панели, RCON, автоматизация турниров | Minecraft · Dota 2 · CS2 · Steam GC · Challonge |
-| 🤖 | **ИИ и LLM** — агенты для IDE, конвейеры генерации | Python · Claude Code · ffmpeg |
-| 💬 | **Боты** — Telegram-боты и интеграции | Python · Flask |
+<img src="themes/newyear/manual.ru.svg" width="100%" alt="Без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM, CatBoost. Данные: pandas, polars, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM"/>
 
-## 🛠 Стек
+<img src="themes/newyear/agents.ru.svg" width="100%" alt="С ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=py,rust,ts,java,flask,react,tauri,flutter,dart,git,windows,androidstudio&theme=dark&perline=12" />
-
-<br/><br/>
-
-![LightGBM](https://img.shields.io/badge/LightGBM-02569B?style=for-the-badge)
-![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?style=for-the-badge&logoColor=black)
-![Polars](https://img.shields.io/badge/Polars-CD792C?style=for-the-badge&logo=polars&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
-
-</div>
-
-## 🚀 Проекты
+## 🎁 Проекты
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### ⛏️ MC Panel
-`Tauri 2` `Rust` `React`
+### 🎧 [Sonora](https://github.com/Ruketsu/sonora)
+`Rust` `Tauri 2` `Kotlin`
 
-Панель управления Minecraft-сервером: локальный сервер, VPS по SSH или хостинг только с RCON — из одного окна.
+Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Windows и Android.
 
-- Мастер создания сервера: Vanilla / Fabric / NeoForge / Forge / Paper, Java ставится сама
-- Моды из Modrinth и CurseForge с зависимостями
-- Игроки, миры, бэкапы, живая консоль
+- Общие плейлисты из всех сервисов
+- Замена недоступных треков
+- Волна без интернета
+- Живой питомец, который танцует в такт
 
-</td>
-<td width="50%" valign="top">
-
-### 🏆 RCON DT2
-`Python` `Tauri` `TypeScript`
-
-Автосоздание лобби для турниров Dota 2.
-
-- Steam-боты создают лобби через Game Coordinator Dota 2
-- Следят за готовностью команд и результатом матча
-- Сетка в Challonge, уведомления в Telegram
+<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora: release" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;label=версия&amp;color=FFD166"/></a>
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🎧 TuneBox
-`Flutter` `Rust` `Dart`
+### 📈 [Dota Meta](https://github.com/Ruketsu/dota-meta)
+`TypeScript` `React` `Tauri 2`
 
-Плеер локальной музыки для Android, дальше Windows.
+Статистика Dota 2 по патчу и турнирам. Windows и Android.
 
-- Импорт плейлистов из Spotify, Яндекс Музыки, Apple Music, Deezer, SoundCloud, VK
-- Каталог Audius и Internet Archive
-- Таймер сна, повтор плейлиста по кругу
+- Подготовка к матчу: разбор соперника, драфт, пул героев
+- Поиск и избранное
+- Расписание, группы и сетки турниров
+- Данные собирает GitHub Actions 4 раза в сутки
+
+<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta: release" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;label=версия&amp;color=FFD166"/></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🎄 New Year Pack
-`Python` `Java` `Minecraft 26.3`
+### 🧪 [People Playground RU](https://github.com/Ruketsu/people-playground-ru)
+`C#` `Unity`
 
-Новогодний ресурспак для всех мобов и шлемов на сервере Snowshit.
+Русификатор People Playground 1.28.
 
-- Геометрия 361 модели выгружена из клиента
-- Инструменты для текстур с 3D-превью
-- Плагин для Paper с вариантами шлемов
+- Интерфейс, предметы и описания
+- Работает без BepInEx
+- Установщик сам находит игру в Steam
+
+<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU: release" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;label=версия&amp;color=FFD166"/></a>
 
 </td>
 </tr>
 </table>
 
-<p align="center"><sub>🔒 Пока все проекты приватные</sub></p>
+**🔒 Приватные проекты**
 
-## 📊 Статистика
+- **MC Panel 1.2.1**: панель Minecraft-сервера: мастер создания, моды и плагины, статусы всех серверов, миры и бэкапы
+- **RCON DT2 0.3.0**: автосоздание лобби Dota 2 для турниров: монетка, судьи, трансляция, сетка в Challonge
+- **TuneBox 0.1.0**: плеер локальной музыки для Android на Flutter
+- **New Year Pack**: новогодний ресурспак мобов и шлемов для Minecraft, с плагином для Paper
+
+## ✨ Статистика
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&theme=github-dark-blue&hide_border=true&background=0d1117&date_format=j%20M%5B%20Y%5D&ring=DB61A2&fire=DB61A2&currStreakLabel=DB61A2"/>
+<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Статистика"/>
 
 </div>
 
-<div align="center">
-
-*Python, ML и LLM · Открыт к стажировкам и частичной занятости* ✨
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6E40C9,100:DB61A2&height=100&section=footer" width="100%"/>
+<img src="themes/newyear/footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости"/>

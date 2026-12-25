@@ -1,0 +1,88 @@
+<img src="header.ru.svg" width="100%" alt="Амир Гайсин. Ruketsu · ML-специалист · Python · LLM"/>
+
+<div align="center">
+
+[English](README.md) &nbsp;✦&nbsp; **Русский**
+
+</div>
+
+## 🌸 Обо мне
+
+- Пишу на **Python**: ML, данные, бэкенд
+- Работаю с **LLM**: RAG, векторный поиск, локальные модели
+- Вместе с **ИИ-агентами** делаю приложения для ПК и Android
+- Делаю инструменты для **игровых серверов** и турниров
+
+## 🛠 Стек
+
+<img src="manual.ru.svg" width="100%" alt="Без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM, CatBoost. Данные: pandas, polars, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM"/>
+
+<img src="agents.ru.svg" width="100%" alt="С ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
+
+## 🚀 Проекты
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎧 [Sonora](https://github.com/Ruketsu/sonora)
+`Rust` `Tauri 2` `Kotlin`
+
+Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Windows и Android.
+
+- Общие плейлисты из всех сервисов
+- Замена недоступных треков
+- Волна без интернета
+- Живой питомец, который танцует в такт
+
+<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora: release" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
+
+</td>
+<td width="33%" valign="top">
+
+### 📈 [Dota Meta](https://github.com/Ruketsu/dota-meta)
+`TypeScript` `React` `Tauri 2`
+
+Статистика Dota 2 по патчу и турнирам. Windows и Android.
+
+- Подготовка к матчу: разбор соперника, драфт, пул героев
+- Поиск и избранное
+- Расписание, группы и сетки турниров
+- Данные собирает GitHub Actions 4 раза в сутки
+
+<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta: release" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
+
+</td>
+<td width="33%" valign="top">
+
+### 🧪 [People Playground RU](https://github.com/Ruketsu/people-playground-ru)
+`C#` `Unity`
+
+Русификатор People Playground 1.28.
+
+- Интерфейс, предметы и описания
+- Работает без BepInEx
+- Установщик сам находит игру в Steam
+
+<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU: release" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
+
+</td>
+</tr>
+</table>
+
+**🔒 Приватные проекты**
+
+- **MC Panel 1.2.1**: панель Minecraft-сервера: мастер создания, моды и плагины, статусы всех серверов, миры и бэкапы
+- **RCON DT2 0.3.0**: автосоздание лобби Dota 2 для турниров: монетка, судьи, трансляция, сетка в Challonge
+- **TuneBox 0.1.0**: плеер локальной музыки для Android на Flutter
+- **New Year Pack**: новогодний ресурспак мобов и шлемов для Minecraft, с плагином для Paper
+
+## 📊 Статистика
+
+<div align="center">
+
+<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=DB61A2&amp;fire=DB61A2&amp;currStreakLabel=DB61A2" alt="Статистика"/>
+
+</div>
+
+<img src="footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости"/>
