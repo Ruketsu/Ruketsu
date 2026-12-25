@@ -37,28 +37,26 @@ T = {
         "name": "Амир Гайсин",
         "hero": "Персонаж",
         "greet": "С Новым 2027 годом!",
-        "stats": [("Класс", "ML-специалист"), ("Оружие", "Python"), ("Магия", "LLM и RAG"),
+        "stats": [("Класс", "ML-инженер"), ("Оружие", "Python"), ("Магия", "LLM и RAG"),
                   ("Напарник", "ИИ-агент"), ("Гильдия", "Ruketsu"), ("Ищет", "стажировку")],
         "manual": "Навыки: без ИИ", "agents": "Навыки: с ИИ-агентами",
         "say": ["Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск,",
                 "локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android",
                 "и инструменты для игровых серверов и турниров."],
         "quests": "Задания: проекты", "side": "Побочные задания: приватные проекты", "score": "Достижения: статистика",
-        "foot": "Открыт к стажировкам и частичной занятости. Принять в отряд?",
         "lang": "[English]({en}) &nbsp;✦&nbsp; **Русский**",
     },
     "en": {
         "name": "Amir Gaisin",
         "hero": "Character",
         "greet": "Happy New Year 2027!",
-        "stats": [("Class", "ML Specialist"), ("Weapon", "Python"), ("Magic", "LLM and RAG"),
+        "stats": [("Class", "ML Engineer"), ("Weapon", "Python"), ("Magic", "LLM and RAG"),
                   ("Partner", "AI agent"), ("Guild", "Ruketsu"), ("Seeking", "internship")],
         "manual": "Skills: without AI", "agents": "Skills: with AI agents",
         "say": ["I write Python for ML, data and backends. I work with LLMs: RAG, vector search,",
                 "local models. Together with AI agents I build desktop and Android apps",
                 "and tools for game servers and tournaments."],
         "quests": "Quests: projects", "side": "Side quests: private projects", "score": "Achievements: stats",
-        "foot": "Open to internships and part-time roles. Invite to the party?",
         "lang": "**English** &nbsp;✦&nbsp; [Русский]({ru})",
     },
 }
@@ -457,8 +455,6 @@ def readme(theme, lang, base, links):
 <img src="{streak}" alt="{t["score"]}"/>
 
 </div>
-
-{img("footer", t["foot"])}
 """
 
 
@@ -478,11 +474,9 @@ def main():
             t = T[lang]
             write(out / f"hero.{lang}.svg", hero(theme, lang))
             write(out / f"about.{lang}.svg", dialog(theme, lang, t["say"], " ".join(t["say"])))
-            write(out / f"footer.{lang}.svg", dialog(theme, lang, [t["foot"]], t["foot"]))
             write(out / f"side.{lang}.svg", side(theme, lang))
             write(out / f"hero.{lang}.m.svg", hero_m(theme, lang))
             write(out / f"about.{lang}.m.svg", dialog_m(theme, lang, " ".join(t["say"])))
-            write(out / f"footer.{lang}.m.svg", dialog_m(theme, lang, t["foot"]))
             write(out / f"side.{lang}.m.svg", side_m(theme, lang))
             for q in QUESTS:
                 write(out / f"quest-{q[0]}.{lang}.m.svg", quest_m(theme, lang, q))

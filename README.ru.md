@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="themes/newyear/hero.ru.m.svg"><img src="themes/newyear/hero.ru.svg" width="100%" alt="Амир Гайсин. Класс: ML-специалист. Оружие: Python. Магия: LLM и RAG. Напарник: ИИ-агент. Гильдия: Ruketsu. Ищет: стажировку. Навыки: без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM. Навыки: с ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity"></picture>
+<picture><source media="(max-width: 600px)" srcset="themes/newyear/hero.ru.m.svg"><img src="themes/newyear/hero.ru.svg" width="100%" alt="Амир Гайсин. Класс: ML-инженер. Оружие: Python. Магия: LLM и RAG. Напарник: ИИ-агент. Гильдия: Ruketsu. Ищет: стажировку. Навыки: без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM. Навыки: с ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="themes/newyear/about.ru.m.svg"><img src="themes/newyear/about.ru.svg" width="100%" alt="Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск, локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android и инструменты для игровых серверов и турниров."></picture>
 
@@ -33,5 +33,3 @@
 <img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Достижения: статистика"/>
 
 </div>
-
-<picture><source media="(max-width: 600px)" srcset="themes/newyear/footer.ru.m.svg"><img src="themes/newyear/footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости. Принять в отряд?"></picture>

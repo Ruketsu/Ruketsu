@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="hero.en.m.svg"><img src="hero.en.svg" width="100%" alt="Amir Gaisin. Class: ML Specialist. Weapon: Python. Magic: LLM and RAG. Partner: AI agent. Guild: Ruketsu. Seeking: internship. Skills: without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs. Skills: with AI agents. Desktop: Tauri 2, Rust, React, TypeScript. Mobile: Kotlin, Jetpack Compose, Flutter, Dart. Bots: aiogram, Flask, Telegram, Steam GC, RCON. Games: Java, Paper, C#, Unity"></picture>
+<picture><source media="(max-width: 600px)" srcset="hero.en.m.svg"><img src="hero.en.svg" width="100%" alt="Amir Gaisin. Class: ML Engineer. Weapon: Python. Magic: LLM and RAG. Partner: AI agent. Guild: Ruketsu. Seeking: internship. Skills: without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs. Skills: with AI agents. Desktop: Tauri 2, Rust, React, TypeScript. Mobile: Kotlin, Jetpack Compose, Flutter, Dart. Bots: aiogram, Flask, Telegram, Steam GC, RCON. Games: Java, Paper, C#, Unity"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="about.en.m.svg"><img src="about.en.svg" width="100%" alt="I write Python for ML, data and backends. I work with LLMs: RAG, vector search, local models. Together with AI agents I build desktop and Android apps and tools for game servers and tournaments."></picture>
 
@@ -33,5 +33,3 @@
 <img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=en&amp;ring=C58CFF&amp;fire=C58CFF&amp;currStreakLabel=C58CFF" alt="Achievements: stats"/>
 
 </div>
-
-<picture><source media="(max-width: 600px)" srcset="footer.en.m.svg"><img src="footer.en.svg" width="100%" alt="Open to internships and part-time roles. Invite to the party?"></picture>
