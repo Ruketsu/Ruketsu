@@ -9,7 +9,6 @@
     {"ru": "Десктоп", "en": "Desktop", "items": ["Tauri 2", "Rust", "React", "TypeScript"]},
     {"ru": "Мобильные", "en": "Mobile", "items": ["Kotlin", "Jetpack Compose", "Flutter", "Dart"]},
     {"ru": "Боты", "en": "Bots", "items": ["aiogram", "Flask", "Telegram", "Steam GC", "RCON"]},
-    {"ru": "Игры", "en": "Games", "items": ["Java", "Paper", "C#", "Unity"]},
-    {"ru": "Инструменты", "en": "Tools", "items": ["Claude Code", "FFmpeg"]}
+    {"ru": "Игры", "en": "Games", "items": ["Java", "Paper", "C#", "Unity"]}
   ]
 }
