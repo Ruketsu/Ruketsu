@@ -1,4 +1,6 @@
-<img src="themes/newyear/header.en.svg" width="100%" alt="Amir Gaisin. Ruketsu · ML Specialist · Python · LLM"/>
+<img src="themes/newyear/hero.en.svg" width="100%" alt="Amir Gaisin. Class: ML Specialist. Weapon: Python. Magic: LLM and RAG. Partner: AI agent. Guild: Ruketsu. Seeking: internship. Skills: without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs. Skills: with AI agents. Desktop: Tauri 2, Rust, React, TypeScript. Mobile: Kotlin, Jetpack Compose, Flutter, Dart. Bots: aiogram, Flask, Telegram, Steam GC, RCON. Games: Java, Paper, C#, Unity. Tools: Claude Code, FFmpeg"/>
+
+<img src="themes/newyear/about.en.svg" width="100%" alt="I write Python for ML, data and backends. I work with LLMs: RAG, vector search, local models. Together with AI agents I build desktop and Android apps and tools for game servers and tournaments."/>
 
 <div align="center">
 
@@ -6,100 +8,34 @@
 
 </div>
 
-## ❄️ About
+## 📜 Quests: projects
 
-- Writing **Python** for ML, data and backends
-- Working with **LLMs**: RAG, vector search, local models
-- Building desktop and Android apps together with **AI agents**
-- Making tools for **game servers** and tournaments
+<img src="themes/newyear/quest-rag.en.svg" width="100%" alt="Local RAG system. Party quest. AI assistant for company documents, no cloud. Hybrid search, reranker, answers with quotes, per-department access. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"/>
 
-## 🎄 Stack
+<a href="https://github.com/Ruketsu/sonora"><img src="themes/newyear/quest-sonora.en.svg" width="100%" alt="Sonora. Player for Yandex Music, VK Music, SoundCloud and local files. Shared playlists, offline mix, a dancing pet. Windows and Android. Rust, Tauri 2, Kotlin"/></a>
 
-<img src="themes/newyear/manual.en.svg" width="100%" alt="Without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs"/>
+<a href="https://github.com/Ruketsu/dota-meta"><img src="themes/newyear/quest-dota-meta.en.svg" width="100%" alt="Dota Meta. Dota 2 patch and tournament stats. Windows and Android. Opponent report, draft, hero pool. Data updates 4 times a day. TypeScript, React, Tauri 2"/></a>
 
-<img src="themes/newyear/agents.en.svg" width="100%" alt="With AI agents. Desktop: Tauri 2, Rust, React, TypeScript. Mobile: Kotlin, Jetpack Compose, Flutter, Dart. Bots: aiogram, Flask, Telegram, Steam GC, RCON. Games: Java, Paper, C#, Unity. Tools: Claude Code, FFmpeg"/>
+<a href="https://github.com/Ruketsu/people-playground-ru"><img src="themes/newyear/quest-people-playground-ru.en.svg" width="100%" alt="People Playground RU. Russian translation of People Playground 1.28. Interface, items, descriptions. Installer finds the game in Steam. C#, Unity"/></a>
 
-## 🎁 Projects
+<div align="center">
 
-<table>
-<tr>
-<td colspan="3" valign="top">
+<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;style=flat-square&amp;label=Sonora&amp;color=FFD166"/></a>
+<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;style=flat-square&amp;label=Dota%20Meta&amp;color=FFD166"/></a>
+<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;style=flat-square&amp;label=People%20Playground%20RU&amp;color=FFD166"/></a>
 
-### 🧠 Local RAG system
-`Python` `Go` `Qdrant` `PostgreSQL` `Ollama` `Docker` · team project, private
+</div>
 
-AI assistant for company documents. Runs on the company's own server with no cloud or external APIs.
+<img src="themes/newyear/side.en.svg" width="100%" alt="Side quests: private projects. MC Panel: Minecraft server panel: mods, plugins, worlds, backups. RCON DT2: automatic Dota 2 lobbies for tournaments. TuneBox: local music player for Android. New Year Pack: holiday mob resource pack for Minecraft"/>
 
-- Hybrid search: bge-m3 vectors and BM25, then a reranker
-- Answers with quotes from the documents
-- Per-department document access and an audit log
-- Quality checked against a set of test questions
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-### 🎧 [Sonora](https://github.com/Ruketsu/sonora)
-`Rust` `Tauri 2` `Kotlin`
-
-Player for Yandex Music, VK Music, SoundCloud and local files. Windows and Android.
-
-- Shared playlists across all services
-- Replaces unavailable tracks
-- Endless mix that works offline
-- A pet that dances to the beat
-
-<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora: release" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;label=release&amp;color=FFD166"/></a>
-
-</td>
-<td width="33%" valign="top">
-
-### 📈 [Dota Meta](https://github.com/Ruketsu/dota-meta)
-`TypeScript` `React` `Tauri 2`
-
-Dota 2 patch and tournament stats. Windows and Android.
-
-- Match prep: opponent report, draft, hero pool
-- Search and favourites
-- Tournament schedule, groups and brackets
-- GitHub Actions collects data 4 times a day
-
-<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta: release" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;label=release&amp;color=FFD166"/></a>
-
-</td>
-<td width="33%" valign="top">
-
-### 🧪 [People Playground RU](https://github.com/Ruketsu/people-playground-ru)
-`C#` `Unity`
-
-Russian translation of People Playground 1.28.
-
-- Interface, items and descriptions
-- Works without BepInEx
-- Installer finds the game in Steam
-
-<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU: release" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;label=release&amp;color=FFD166"/></a>
-
-</td>
-</tr>
-</table>
-
-**🔒 Private projects**
-
-- **MC Panel 1.2.1**: Minecraft server panel: setup wizard, mods and plugins, live status of every server, worlds and backups
-- **RCON DT2 0.3.0**: automatic Dota 2 tournament lobbies: coin toss, referees, broadcast, Challonge brackets
-- **TuneBox 0.1.0**: local music player for Android built with Flutter
-- **New Year Pack**: holiday mob and helmet resource pack for Minecraft, with a Paper plugin
-
-## ✨ Stats
+## 🏆 Achievements: stats
 
 <img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.svg" width="100%" alt="Pixel cat knocking down my GitHub contributions"/>
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=en&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Stats"/>
+<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=en&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Achievements: stats"/>
 
 </div>
 
-<img src="themes/newyear/footer.en.svg" width="100%" alt="Open to internships and part-time roles"/>
+<img src="themes/newyear/footer.en.svg" width="100%" alt="Open to internships and part-time roles. Invite to the party?"/>

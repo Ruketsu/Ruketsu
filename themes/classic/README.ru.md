@@ -1,4 +1,6 @@
-<img src="header.ru.svg" width="100%" alt="Амир Гайсин. Ruketsu · ML-специалист · Python · LLM"/>
+<img src="hero.ru.svg" width="100%" alt="Амир Гайсин. Класс: ML-специалист. Оружие: Python. Магия: LLM и RAG. Напарник: ИИ-агент. Гильдия: Ruketsu. Ищет: стажировку. Навыки: без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM. Навыки: с ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
+
+<img src="about.ru.svg" width="100%" alt="Пишу на Python: ML, данные, бэкенд. Работаю с LLM: RAG, векторный поиск, локальные модели. Вместе с ИИ-агентами делаю приложения для ПК и Android и инструменты для игровых серверов и турниров."/>
 
 <div align="center">
 
@@ -6,100 +8,34 @@
 
 </div>
 
-## 🌸 Обо мне
+## 📜 Задания: проекты
 
-- Пишу на **Python**: ML, данные, бэкенд
-- Работаю с **LLM**: RAG, векторный поиск, локальные модели
-- Вместе с **ИИ-агентами** делаю приложения для ПК и Android
-- Делаю инструменты для **игровых серверов** и турниров
+<img src="quest-rag.ru.svg" width="100%" alt="Локальная RAG-система. Командное задание. ИИ-ассистент по документам компании, без облаков. Гибридный поиск, реранкер, ответы с цитатами, доступ по отделам. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"/>
 
-## 🛠 Стек
+<a href="https://github.com/Ruketsu/sonora"><img src="quest-sonora.ru.svg" width="100%" alt="Sonora. Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Общие плейлисты, волна без интернета, живой питомец. Windows и Android. Rust, Tauri 2, Kotlin"/></a>
 
-<img src="manual.ru.svg" width="100%" alt="Без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM"/>
+<a href="https://github.com/Ruketsu/dota-meta"><img src="quest-dota-meta.ru.svg" width="100%" alt="Dota Meta. Статистика Dota 2 по патчу и турнирам. Windows и Android. Разбор соперника, драфт, пул героев. Данные обновляются 4 раза в сутки. TypeScript, React, Tauri 2"/></a>
 
-<img src="agents.ru.svg" width="100%" alt="С ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
+<a href="https://github.com/Ruketsu/people-playground-ru"><img src="quest-people-playground-ru.ru.svg" width="100%" alt="People Playground RU. Русификатор People Playground 1.28: интерфейс, предметы, описания. Установщик сам находит игру в Steam. C#, Unity"/></a>
 
-## 🚀 Проекты
+<div align="center">
 
-<table>
-<tr>
-<td colspan="3" valign="top">
+<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;style=flat-square&amp;label=Sonora&amp;color=DB61A2"/></a>
+<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;style=flat-square&amp;label=Dota%20Meta&amp;color=DB61A2"/></a>
+<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;style=flat-square&amp;label=People%20Playground%20RU&amp;color=DB61A2"/></a>
 
-### 🧠 Локальная RAG-система
-`Python` `Go` `Qdrant` `PostgreSQL` `Ollama` `Docker` · командный проект, приватный
+</div>
 
-ИИ-ассистент по документам компании. Работает на своём сервере без облаков и внешних API.
+<img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"/>
 
-- Гибридный поиск: векторы bge-m3 и BM25, затем реранкер
-- Ответы с цитатами из документов
-- Доступ к документам по отделам и журнал запросов
-- Проверка качества на наборе контрольных вопросов
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-### 🎧 [Sonora](https://github.com/Ruketsu/sonora)
-`Rust` `Tauri 2` `Kotlin`
-
-Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Windows и Android.
-
-- Общие плейлисты из всех сервисов
-- Замена недоступных треков
-- Волна без интернета
-- Живой питомец, который танцует в такт
-
-<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora: release" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
-
-</td>
-<td width="33%" valign="top">
-
-### 📈 [Dota Meta](https://github.com/Ruketsu/dota-meta)
-`TypeScript` `React` `Tauri 2`
-
-Статистика Dota 2 по патчу и турнирам. Windows и Android.
-
-- Подготовка к матчу: разбор соперника, драфт, пул героев
-- Поиск и избранное
-- Расписание, группы и сетки турниров
-- Данные собирает GitHub Actions 4 раза в сутки
-
-<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta: release" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
-
-</td>
-<td width="33%" valign="top">
-
-### 🧪 [People Playground RU](https://github.com/Ruketsu/people-playground-ru)
-`C#` `Unity`
-
-Русификатор People Playground 1.28.
-
-- Интерфейс, предметы и описания
-- Работает без BepInEx
-- Установщик сам находит игру в Steam
-
-<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU: release" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;label=версия&amp;color=DB61A2"/></a>
-
-</td>
-</tr>
-</table>
-
-**🔒 Приватные проекты**
-
-- **MC Panel 1.2.1**: панель Minecraft-сервера: мастер создания, моды и плагины, статусы всех серверов, миры и бэкапы
-- **RCON DT2 0.3.0**: автосоздание лобби Dota 2 для турниров: монетка, судьи, трансляция, сетка в Challonge
-- **TuneBox 0.1.0**: плеер локальной музыки для Android на Flutter
-- **New Year Pack**: новогодний ресурспак мобов и шлемов для Minecraft, с плагином для Paper
-
-## 📊 Статистика
+## 🏆 Достижения: статистика
 
 <img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-classic.svg" width="100%" alt="Пиксельный кот сбивает квадратики вкладов на GitHub"/>
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=DB61A2&amp;fire=DB61A2&amp;currStreakLabel=DB61A2" alt="Статистика"/>
+<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=DB61A2&amp;fire=DB61A2&amp;currStreakLabel=DB61A2" alt="Достижения: статистика"/>
 
 </div>
 
-<img src="footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости"/>
+<img src="footer.ru.svg" width="100%" alt="Открыт к стажировкам и частичной занятости. Принять в отряд?"/>

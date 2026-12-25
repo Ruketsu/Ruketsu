@@ -121,4 +121,5 @@ def main():
         (out / f"cat-{theme}.svg").write_text(draw(weeks, theme), encoding="utf-8", newline="\n")
 
 
-main()
+if __name__ == "__main__":
+    main()
