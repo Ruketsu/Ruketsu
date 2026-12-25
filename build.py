@@ -46,6 +46,7 @@ T = {
         "name": "Амир Гайсин",
         "role": "Ruketsu · ML-специалист · Python · LLM",
         "greet": "С Новым 2027 годом!",
+        "snake": "Змейка ест квадратики вкладов на GitHub",
         "about": "Обо мне", "stack": "Стек", "projects": "Проекты", "stats": "Статистика",
         "bullets": [
             "Пишу на **Python**: ML, данные, бэкенд",
@@ -63,6 +64,7 @@ T = {
         "name": "Amir Gaisin",
         "role": "Ruketsu · ML Specialist · Python · LLM",
         "greet": "Happy New Year 2027!",
+        "snake": "Snake eating my GitHub contributions",
         "about": "About", "stack": "Stack", "projects": "Projects", "stats": "Stats",
         "bullets": [
             "Writing **Python** for ML, data and backends",
@@ -318,6 +320,8 @@ def readme(theme, lang, base, links):
 {private}
 
 ## {ic["stats"]} {t["stats"]}
+
+<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/snake-{theme}.svg" width="100%" alt="{t["snake"]}"/>
 
 <div align="center">
 

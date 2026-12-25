@@ -79,6 +79,8 @@ Russian translation of People Playground 1.28.
 
 ## ✨ Stats
 
+<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/snake-newyear.svg" width="100%" alt="Snake eating my GitHub contributions"/>
+
 <div align="center">
 
 <img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=en&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Stats"/>

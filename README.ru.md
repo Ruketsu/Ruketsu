@@ -79,6 +79,8 @@
 
 ## ✨ Статистика
 
+<img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/snake-newyear.svg" width="100%" alt="Змейка ест квадратики вкладов на GitHub"/>
+
 <div align="center">
 
 <img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=FFD166&amp;fire=FFD166&amp;currStreakLabel=FFD166" alt="Статистика"/>
