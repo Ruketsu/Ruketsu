@@ -15,7 +15,7 @@
 
 ## 🛠 Stack
 
-<img src="manual.en.svg" width="100%" alt="Without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, polars, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs"/>
+<img src="manual.en.svg" width="100%" alt="Without AI. Backend: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Data: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, local LLMs"/>
 
 <img src="agents.en.svg" width="100%" alt="With AI agents. Desktop: Tauri 2, Rust, React, TypeScript. Mobile: Kotlin, Jetpack Compose, Flutter, Dart. Bots: aiogram, Flask, Telegram, Steam GC, RCON. Games: Java, Paper, C#, Unity. Tools: Claude Code, FFmpeg"/>
 

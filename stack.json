@@ -2,7 +2,7 @@
   "manual": [
     {"ru": "Бэкенд", "en": "Backend", "items": ["Python", "FastAPI", "SQL", "PostgreSQL", "Docker", "Git", "GitHub Actions"]},
     {"ru": "ML", "en": "ML", "items": ["PyTorch", "scikit-learn", "LightGBM"]},
-    {"ru": "Данные", "en": "Data", "items": ["pandas", "polars", "NumPy", "Matplotlib", "Jupyter"]},
+    {"ru": "Данные", "en": "Data", "items": ["pandas", "NumPy", "Matplotlib", "Jupyter"]},
     {"ru": "LLM", "en": "LLM", "items": ["RAG", "Qdrant", {"ru": "локальные LLM", "en": "local LLMs"}]}
   ],
   "agents": [

@@ -15,7 +15,7 @@
 
 ## 🎄 Стек
 
-<img src="manual.ru.svg" width="100%" alt="Без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, polars, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM"/>
+<img src="manual.ru.svg" width="100%" alt="Без ИИ. Бэкенд: Python, FastAPI, SQL, PostgreSQL, Docker, Git, GitHub Actions. ML: PyTorch, scikit-learn, LightGBM. Данные: pandas, NumPy, Matplotlib, Jupyter. LLM: RAG, Qdrant, локальные LLM"/>
 
 <img src="agents.ru.svg" width="100%" alt="С ИИ-агентами. Десктоп: Tauri 2, Rust, React, TypeScript. Мобильные: Kotlin, Jetpack Compose, Flutter, Dart. Боты: aiogram, Flask, Telegram, Steam GC, RCON. Игры: Java, Paper, C#, Unity. Инструменты: Claude Code, FFmpeg"/>
 
