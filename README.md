@@ -23,6 +23,21 @@
 
 <table>
 <tr>
+<td colspan="3" valign="top">
+
+### 🧠 Local RAG system
+`Python` `Go` `Qdrant` `PostgreSQL` `Ollama` `Docker` · team project, private
+
+AI assistant for company documents. Runs on the company's own server with no cloud or external APIs.
+
+- Hybrid search: bge-m3 vectors and BM25, then a reranker
+- Answers with quotes from the documents
+- Per-department document access and an audit log
+- Quality checked against a set of test questions
+
+</td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 
 ### 🎧 [Sonora](https://github.com/Ruketsu/sonora)

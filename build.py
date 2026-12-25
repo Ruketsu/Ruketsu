@@ -80,6 +80,17 @@ T = {
     },
 }
 
+FEATURED = {
+    "tech": ["Python", "Go", "Qdrant", "PostgreSQL", "Ollama", "Docker"],
+    "ru": ("Локальная RAG-система", "командный проект, приватный",
+           "ИИ-ассистент по документам компании. Работает на своём сервере без облаков и внешних API.",
+           ["Гибридный поиск: векторы bge-m3 и BM25, затем реранкер", "Ответы с цитатами из документов",
+            "Доступ к документам по отделам и журнал запросов", "Проверка качества на наборе контрольных вопросов"]),
+    "en": ("Local RAG system", "team project, private",
+           "AI assistant for company documents. Runs on the company's own server with no cloud or external APIs.",
+           ["Hybrid search: bge-m3 vectors and BM25, then a reranker", "Answers with quotes from the documents",
+            "Per-department document access and an audit log", "Quality checked against a set of test questions"]),
+}
 PUBLIC = [
     ("Sonora", "🎧", "sonora", ["Rust", "Tauri 2", "Kotlin"],
      "Плеер для Яндекс Музыки, VK Музыки, SoundCloud и своих файлов. Windows и Android.",
@@ -286,6 +297,9 @@ def readme(theme, lang, base, links):
         + f'\n\n<a href="https://github.com/Ruketsu/{repo}/releases"><img alt="{n}: release" src="https://img.shields.io/github/v/release/'
         f'Ruketsu/{repo}?include_prereleases&amp;label={"версия" if ru else "release"}&amp;color={ring}"/></a>\n\n</td>\n'
         for n, e, repo, tech, r, rl, en, el in PUBLIC)
+    f_name, f_note, f_text, f_list = FEATURED[lang]
+    featured = (f'<td colspan="3" valign="top">\n\n### 🧠 {f_name}\n{" ".join(f"`{x}`" for x in FEATURED["tech"])}'
+                f' · {f_note}\n\n{f_text}\n\n' + "\n".join(f"- {x}" for x in f_list) + "\n\n</td>\n")
     private = "\n".join(f"- **{n}**: {r if ru else en}" for n, r, en in PRIVATE)
     bullets = "\n".join(f"- {b}" for b in t["bullets"])
     streak = (f"https://streak-stats.demolab.com?user=Ruketsu&theme=github-dark-blue&hide_border=true&background=0d1117"
@@ -311,6 +325,8 @@ def readme(theme, lang, base, links):
 ## {ic["projects"]} {t["projects"]}
 
 <table>
+<tr>
+{featured}</tr>
 <tr>
 {cells}</tr>
 </table>
