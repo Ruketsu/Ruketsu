@@ -8,7 +8,7 @@
 
 </div>
 
-## 📜 Quests: projects
+## 🎁 Quests: projects
 
 <picture><source media="(max-width: 600px)" srcset="quest-rag.en.m.svg"><img src="quest-rag.en.svg" width="100%" alt="Local RAG system. Party quest. AI assistant for company documents, no cloud. Hybrid search, reranker, answers with quotes, per-department access. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"></picture>
 
@@ -27,10 +27,6 @@
 </div>
 
 <picture><source media="(max-width: 600px)" srcset="side.en.m.svg"><img src="side.en.svg" width="100%" alt="Side quests: private projects. MC Panel: Minecraft server panel: mods, plugins, worlds, backups. RCON DT2: automatic Dota 2 lobbies for tournaments. TuneBox: local music player for Android. New Year Pack: holiday mob resource pack for Minecraft"></picture>
-
-## 🏆 Achievements: stats
-
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.m.svg"><img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.svg" width="100%" alt="Pixel cat knocking down my GitHub contributions"></picture>
 
 <div align="center">
 

@@ -4,13 +4,12 @@
 Стек правится в stack.json, тексты и проекты ниже. Скрипт рисует картинки обоих
 видов в themes/ и кладёт выбранный вид в README.md и README.ru.md.
 """
+import base64
 import json
 import random
 import sys
 from html import escape
 from pathlib import Path
-
-from contrib import frame
 
 ROOT = Path(__file__).parent
 STACK = json.loads((ROOT / "stack.json").read_text(encoding="utf-8"))
@@ -20,11 +19,18 @@ FONT = "'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace"
 BULBS = ["#ff5d6c", "#ffd166", "#5be09a", "#6cc8ff", "#d79bff"]
 
 THEMES = {
-    "classic": {"edge": "#f4e4c1", "mid": "#4b3563", "bg": "#241a33", "slot": "#1a1226", "title": "#ffd166",
-                "text": "#ffffff", "soft": "#cdbbe6", "manual": "#8b7cf0", "agents": "#e06aa8", "ring": "DB61A2"},
-    "newyear": {"edge": "#eaf2ff", "mid": "#2f4670", "bg": "#131f3a", "slot": "#0d162b", "title": "#ffd166",
-                "text": "#ffffff", "soft": "#b9c9e8", "manual": "#3fae7c", "agents": "#f2707f", "ring": "FFD166"},
+    "classic": {"edge": "#a98bff", "mid": "#2a1f4d", "bg": "#07060f", "slot": "#120c26", "title": "#ff9cf0",
+                "text": "#ffffff", "soft": "#b9addf", "manual": "#ff8ae2", "agents": "#6fb0ff", "ring": "C58CFF"},
+    "newyear": {"edge": "#7fd4ff", "mid": "#143a4d", "bg": "#050b12", "slot": "#0a1822", "title": "#ffd166",
+                "text": "#ffffff", "soft": "#a9cbe0", "manual": "#4fe3a0", "agents": "#ff6b81", "ring": "FFD166"},
 }
+
+
+def asset(name, mime):
+    return f"data:{mime};base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode()
+
+
+CAT, ZZZ = asset("cat.jpg", "image/jpeg"), asset("z.png", "image/png")
 
 T = {
     "ru": {
@@ -39,7 +45,6 @@ T = {
                 "и инструменты для игровых серверов и турниров."],
         "quests": "Задания: проекты", "side": "Побочные задания: приватные проекты", "score": "Достижения: статистика",
         "foot": "Открыт к стажировкам и частичной занятости. Принять в отряд?",
-        "cat": "Пиксельный кот сбивает квадратики вкладов на GitHub",
         "lang": "[English]({en}) &nbsp;✦&nbsp; **Русский**",
     },
     "en": {
@@ -54,17 +59,16 @@ T = {
                 "and tools for game servers and tournaments."],
         "quests": "Quests: projects", "side": "Side quests: private projects", "score": "Achievements: stats",
         "foot": "Open to internships and part-time roles. Invite to the party?",
-        "cat": "Pixel cat knocking down my GitHub contributions",
         "lang": "**English** &nbsp;✦&nbsp; [Русский]({ru})",
     },
 }
 
 # пиксельные значки заданий
 ICONS = {
-    "book": ("#6cc8ff", ["..........", ".####.###.", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#ooo##ooo#", ".########.", "..........."]),
-    "note": ("#f08cc0", ["...######.", "...#oooo#.", "...######.", "...#....#.", "...#....#.", "...#....#.", ".###..###.", "#oo#.#oo#.", "#oo#.#oo#.", ".##...##.."]),
-    "chart": ("#ff7b6b", ["........##", "........##", "....##..##", "....##..##", "....##..##", ".##.##..##", ".##.##..##", ".##.##..##", "..........", "##########"]),
-    "flask": ("#5be09a", ["..######..", "...#..#...", "...#..#...", "...#..#...", "..#....#..", ".#oooooo#.", "#oooooooo#", "#oooooooo#", "#oooooooo#", ".########."]),
+    "book": ("#6fb0ff", ["..........", ".####.###.", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#o##.#.#o#", "#ooo##ooo#", "#ooo##ooo#", ".########.", "..........."]),
+    "note": ("#ff8ae2", ["...######.", "...#oooo#.", "...######.", "...#....#.", "...#....#.", "...#....#.", ".###..###.", "#oo#.#oo#.", "#oo#.#oo#.", ".##...##.."]),
+    "chart": ("#a98bff", ["........##", "........##", "....##..##", "....##..##", "....##..##", ".##.##..##", ".##.##..##", ".##.##..##", "..........", "##########"]),
+    "flask": ("#7ff0e0", ["..######..", "...#..#...", "...#..#...", "...#..#...", "..#....#..", ".#oooooo#.", "#oooooooo#", "#oooooooo#", "#oooooooo#", ".########."]),
 }
 
 # файл, значок, репозиторий, технологии, (заголовок и описание) ru и en
@@ -115,36 +119,79 @@ def text(x, y, s, size, fill, bold=False, anchor="start"):
 
 def svg(h, body, label, css="", w=W):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h:g}" width="{w}" height="{h:g}" role="img" '
-            f'aria-label="{escape(label)}" font-family="{FONT}" shape-rendering="crispEdges"><style>{css}'
+            f'aria-label="{escape(label)}" font-family="{FONT}" shape-rendering="crispEdges"><style>{GARLAND}{css}'
             f"@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{body}</svg>\n")
 
 
+def neon(x, y, w, h, color, fill="none", r=8):
+    """Светящаяся рамка: широкие прозрачные обводки под тонкой яркой."""
+    o = f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="{fill}"/>' if fill != "none" else ""
+    for sw, op in ((9, .1), (5, .22), (2, 1)):
+        o += f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="none" stroke="{color}" stroke-width="{sw}" opacity="{op}"/>'
+    return f'<g shape-rendering="auto">{o}</g>'
+
+
 def lights(x, y, w, start=0):
-    """Пиксельная гирлянда под верхней рамкой."""
+    """Неоновая гирлянда по верхней рамке."""
     out, n = "", start
-    for i in range(int(w // 28)):
-        bx, by = x + 12 + i * 28, y + (3 if i % 2 else 0)
-        c = BULBS[n % 5]
-        out += rect(bx, by, 6, 3, "#4a5f86") + f'<g class="b" style="animation-delay:-{n % 4 * .6:.1f}s">{rect(bx, by + 3, 6, 6, c)}{rect(bx, by + 3, 3, 3, "#ffffff", " opacity=\".6\"")}</g>'
+    for i in range(int(w // 30)):
+        cx, cy, c = x + 14 + i * 30, y + (4 if i % 2 else 0), BULBS[n % 5]
+        out += (f'<g class="b" style="animation-delay:-{n % 4 * .6:.1f}s"><circle cx="{cx:g}" cy="{cy:g}" r="8" fill="{c}" opacity=".18"/>'
+                f'<circle cx="{cx:g}" cy="{cy:g}" r="5" fill="{c}" opacity=".35"/><circle cx="{cx:g}" cy="{cy:g}" r="2.6" fill="{c}"/></g>')
         n += 1
-    return out
+    return f'<g shape-rendering="auto">{out}</g>'
 
 
-def box(th, x, y, w, h, title="", snowy=False, seed=1):
-    out = rect(x + 3, y, w - 6, h, th["edge"]) + rect(x, y + 3, w, h - 6, th["edge"])
-    out += rect(x + 3, y + 3, w - 6, h - 6, th["mid"]) + rect(x + 6, y + 6, w - 12, h - 12, th["bg"])
+def snowcap(x, y, w, seed):
+    """Сугробы на верхней кромке рамки."""
+    r, sx, o = random.Random(seed), x, ""
+    while sx < x + w - 8:
+        sw = min(r.choice((16, 26, 38, 54)), x + w - sx)
+        top = r.choice((3, 4, 6))
+        o += f'<rect x="{sx:g}" y="{y - top:g}" width="{sw:g}" height="{top + r.choice((3, 5, 7))}" rx="3"/>'
+        sx += sw - 3
+    return f'<g shape-rendering="auto" fill="#eaf7ff">{o}</g>'
+
+
+def flakes(w, h, n, seed=3):
+    """Падающий снег поверх картинки."""
+    r, o = random.Random(seed), ""
+    for _ in range(n):
+        d = r.uniform(9, 18)
+        o += rect(r.randrange(8, w - 8), -4, 3, 3, "#ffffff", f' class="w" style="animation-duration:{d:.1f}s;animation-delay:-{r.uniform(0, d):.1f}s"')
+    return o, f".w{{opacity:.45;animation:w linear infinite}}@keyframes w{{to{{transform:translate(14px,{h:g}px)}}}}@media (prefers-reduced-motion:reduce){{.w{{display:none}}}}"
+
+
+def fir(x, base, h):
+    """Неоновая ёлка."""
+    pts = [(x, base - h)]
+    for k in range(1, 4):
+        half, y = h * .13 * k + 2, base - h + h * .28 * k
+        pts += [(x + half, y), (x + half * .5, y)]
+    left = [(2 * x - a, b) for a, b in pts[:0:-1]]
+    d = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts + left)
+    o = "".join(f'<polygon points="{d}" fill="{f}" stroke="#4fe3a0" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}"/>'
+                for sw, op, f in ((7, .12, "none"), (4, .25, "none"), (1.6, 1, "#06231a")))
+    o += rect(x - 1.5, base - h * .16, 3, h * .16, "#c98a4b")
+    for i, (dx, k) in enumerate(((-2, .3), (3, .45), (-4, .58), (5, .72), (0, .78))):
+        o += f'<circle class="b" style="animation-delay:-{i * .5:.1f}s" cx="{x + dx}" cy="{base - h + h * k:.1f}" r="1.6" fill="{BULBS[i]}"/>'
+    return f'<g shape-rendering="auto">{o}<circle cx="{x}" cy="{base - h}" r="5" fill="#ffd166" opacity=".3"/><circle cx="{x}" cy="{base - h}" r="2.2" fill="#ffd166"/></g>'
+
+
+HAT = "".join(f'<path d="M112 88Q109 75 99 77Q112 66 128 74Q132 80 131 87Z" fill="{f}" stroke="#ff5d7a" stroke-width="{sw}" opacity="{op}"/>'
+              for sw, op, f in ((8, .14, "none"), (4.5, .28, "none"), (1.8, 1, "#3a0a18")))
+HAT = (f'<g shape-rendering="auto">{HAT}<circle cx="98" cy="79" r="6" fill="#fff" opacity=".2"/><circle cx="98" cy="79" r="3.4" fill="#fff"/>'
+       '<rect x="107" y="85" width="28" height="9" rx="4.5" fill="#fff" opacity=".22"/><rect x="109" y="87" width="24" height="5.5" rx="2.7" fill="#fff"/></g>')
+
+
+def box(th, x, y, w, h, title="", snowy=False, seed=1, lamps=True):
+    out = neon(x + 1, y + 1, w - 2, h - 2, th["edge"], th["bg"])
+    tw = len(title) * 9 + 24 if title else 0
     if snowy:
-        # снег на верхней кромке ступеньками
-        r, sx = random.Random(seed), x + 6
-        while sx < x + w - 12:
-            sw = min(r.choice((12, 18, 24, 33)), x + w - 6 - sx)
-            top = r.choice((3, 6))
-            out += rect(sx, y - top, sw, top + r.choice((3, 6, 9)), "#ffffff")
-            sx += sw
+        sx = x + tw + 24 if title else x + 8
+        out += (lights(sx - 6, y + 9, x + w - sx - 2, seed) if lamps else "") + snowcap(sx, y + 1, x + w - 8 - sx, seed)
     if title:
-        tw = len(title) * 9 + 24
-        out += rect(x + 18, y - 9, tw, 24, th["edge"]) + rect(x + 21, y - 6, tw - 6, 18, th["bg"])
-        out += text(x + 18 + tw / 2, y + 8, title, 14, th["title"], True, "middle")
+        out += rect(x + 18, y - 4, tw, 12, th["bg"]) + text(x + 18 + tw / 2, y + 6, title, 14, th["title"], True, "middle")
     return out
 
 
@@ -168,33 +215,30 @@ def skills(th, kind, lang, y, ny):
             x += w + 6
         yy += 32
     h = yy - y + 10
-    return box(th, 272, y, 584, h, T[lang][kind], ny, 5 if kind == "manual" else 9) + body, y + h
+    return box({**th, "edge": th[kind], "title": th[kind]}, 272, y, 584, h, T[lang][kind], ny, 5 if kind == "manual" else 9) + body, y + h
 
 
 def portrait(theme):
-    """Сцена с котом."""
+    """Спящий неоновый кот: дышит, мерцает, над ним всплывают z."""
     th, ny = THEMES[theme], theme == "newyear"
-    sky = "#0a1024" if ny else "#1b1230"
-    o = rect(22, 44, 216, 144, th["mid"]) + rect(25, 47, 210, 138, sky)
-    r = random.Random(7)
-    for _ in range(16):
-        o += rect(25 + 3 * r.randrange(70), 47 + 3 * r.randrange(28), 3, 3, "#ffffff", f' opacity="{r.uniform(.25, .8):.2f}"')
-    css = WALK
+    o = rect(22, 44, 216, 144, "#000000") + f'<g class="n"><image x="22" y="44" width="216" height="144" href="{CAT}"/>{HAT if ny else ""}</g>'
+    for i in range(3):
+        o += f'<image class="z" x="171" y="86" width="11" height="14" style="animation-delay:-{i * .9:.1f}s" href="{ZZZ}"/>'
+    css = (".n{transform-origin:130px 149px;animation:n 3.4s ease-in-out infinite,m 6.8s steps(1) infinite}"
+           "@keyframes n{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}"
+           "@keyframes m{0%,100%{opacity:1}61%{opacity:.7}62.5%{opacity:1}64%{opacity:.78}65.5%{opacity:1}}"
+           ".z{opacity:0;transform-origin:176px 93px;animation:z 2.7s linear infinite}"
+           "@keyframes z{0%{opacity:0;transform:none}15%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(38px,-38px) scale(.6)}}"
+           "@media (prefers-reduced-motion:reduce){.z{opacity:1}}")
     if ny:
-        for x, h in ((44, 12), (204, 15)):
-            for k in range(h):
-                wd = 3 * (1 + 2 * (k // 2 if k < 6 else k // 2 - 1))
-                o += rect(x + 1.5 - wd / 2, 164 - (h - k) * 4, wd, 4, "#1f7a55")
-            o += rect(x - 1.5, 160, 6, 9, "#5a3a2a") + rect(x - 1.5, 158 - h * 4, 6, 6, "#ffd166", ' class="b"')
-        o += lights(25, 47, 210)
-        for k in range(14):
-            d = r.uniform(4, 8)
-            o += rect(28 + 3 * r.randrange(67), 47, 3, 3, "#ffffff", f' class="s" style="animation-duration:{d:.1f}s;animation-delay:-{r.uniform(0, d):.1f}s"')
-        css += GARLAND + ".s{animation:s steps(38) infinite}@keyframes s{to{transform:translateY(116px)}}"
-    o += rect(25, 164, 210, 21, "#e8f0ff" if ny else "#4a7a4a") + rect(25, 170, 210, 15, "#c3d3ee" if ny else "#3a6340")
-    cat = "".join(frame(n, theme) for n in range(4))
-    o += f'<g transform="translate(130 170) scale(1.500)">{cat}</g>'
-    return o, css
+        r = random.Random(7)
+        for _ in range(12):
+            d = r.uniform(6, 11)
+            o += rect(28 + 3 * r.randrange(67), 47, 2, 2, "#cfd8ff", f' class="s" style="animation-duration:{d:.1f}s;animation-delay:-{r.uniform(0, d):.1f}s"')
+        css += ".s{opacity:.8;animation:s linear infinite}@keyframes s{to{transform:translateY(136px)}}"
+        o += '<path d="M22 188V176Q50 168 80 175T140 174T196 176T238 172V188Z" fill="#dff2ff" shape-rendering="auto"/>'
+        o += fir(46, 180, 46) + fir(209, 179, 56) + lights(20, 53, 216)
+    return o + neon(22, 44, 216, 144, th["edge"], r=5), css
 
 
 def hero(theme, lang):
@@ -212,6 +256,9 @@ def hero(theme, lang):
     gap = min(27, (bottom - 18 - y) / (len(t["stats"]) - 1))
     for i, (k, v) in enumerate(t["stats"]):
         o += text(24, y + i * gap, k, 13, th["soft"]) + text(236, y + i * gap, v, 13, th["text"], True, "end")
+    if ny:
+        snow, extra = flakes(W, bottom, 26)
+        o, css = o + snow, css + extra
     label = f'{t["name"]}. ' + ". ".join(f"{k}: {v}" for k, v in t["stats"])
     return svg(bottom + 4, o, label, css)
 
@@ -241,7 +288,7 @@ def quest(theme, lang, q):
     th = THEMES[theme]
     _, icon, repo, tech, ru, en = q
     name, l1, l2 = ru if lang == "ru" else en
-    o = box(th, 4, 4, 852, 96)
+    o = box(th, 4, 6, 852, 94, "", theme == "newyear", len(name), False)
     o += badge(th, icon)
     o += text(98, 36, name, 17, th["title"], True) + text(98, 60, l1, 13, th["text"]) + text(98, 80, l2, 13, th["soft"])
     x = 838
@@ -311,8 +358,11 @@ def hero_m(theme, lang):
             part, y = slots(th, [item(i, lang) for i in row["items"]], 22, y + 10, 380, 17, th[kind])
             body += part
             y += 22
-        o += box(th, 4, top, 392, y - top - 16, t[kind], ny, seed) + body
+        o += box({**th, "edge": th[kind], "title": th[kind]}, 4, top, 392, y - top - 16, t[kind], ny, seed) + body
         y += 14
+    if ny:
+        snow, extra = flakes(M, y - 22, 26)
+        o, css = o + snow, css + extra
     return svg(y - 22, o, t["name"], css, M)
 
 
@@ -340,7 +390,7 @@ def quest_m(theme, lang, q):
             y += 25
         y += 4
     part, y = slots(th, q[3], 20, y - 10, 380, 15, th["mid"])
-    return svg(y + 14, box(th, 4, 4, 392, y + 4) + o + part, f"{name}. {l1} {l2}", "", M)
+    return svg(y + 14, box(th, 4, 6, 392, y + 2, "", theme == "newyear", len(name), False) + o + part, f"{name}. {l1} {l2}", "", M)
 
 
 def side_m(theme, lang):
@@ -380,7 +430,6 @@ def readme(theme, lang, base, links):
               f"&locale={lang}&ring={ring}&fire={ring}&currStreakLabel={ring}").replace("&", "&amp;")
     hero_alt = f'{t["name"]}. ' + ". ".join(f"{k}: {v}" for k, v in t["stats"])
     nl = "\n\n"
-    cat = f"https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-{theme}"
     return f"""{img("hero", f'{hero_alt}. {stack_alt("manual")}. {stack_alt("agents")}')}
 
 {img("about", " ".join(t["say"]))}
@@ -391,7 +440,7 @@ def readme(theme, lang, base, links):
 
 </div>
 
-## 📜 {t["quests"]}
+## {"🎁" if theme == "newyear" else "📜"} {t["quests"]}
 
 {nl.join(quests)}
 
@@ -402,10 +451,6 @@ def readme(theme, lang, base, links):
 </div>
 
 {img("side", t["side"] + ". " + ". ".join(f"{n}: {ru if lang == 'ru' else en}" for n, ru, en in SIDE))}
-
-## 🏆 {t["score"]}
-
-<picture><source media="(max-width: 600px)" srcset="{cat}.m.svg"><img src="{cat}.svg" width="100%" alt="{t["cat"]}"></picture>
 
 <div align="center">
 

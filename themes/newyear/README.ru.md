@@ -8,7 +8,7 @@
 
 </div>
 
-## 📜 Задания: проекты
+## 🎁 Задания: проекты
 
 <picture><source media="(max-width: 600px)" srcset="quest-rag.ru.m.svg"><img src="quest-rag.ru.svg" width="100%" alt="Локальная RAG-система. Командное задание. ИИ-ассистент по документам компании, без облаков. Гибридный поиск, реранкер, ответы с цитатами, доступ по отделам. Python, Go, Qdrant, PostgreSQL, Ollama, Docker"></picture>
 
@@ -27,10 +27,6 @@
 </div>
 
 <picture><source media="(max-width: 600px)" srcset="side.ru.m.svg"><img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"></picture>
-
-## 🏆 Достижения: статистика
-
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.m.svg"><img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-newyear.svg" width="100%" alt="Пиксельный кот сбивает квадратики вкладов на GitHub"></picture>
 
 <div align="center">
 

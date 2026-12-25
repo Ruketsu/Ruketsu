@@ -20,21 +20,17 @@
 
 <div align="center">
 
-<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;style=flat-square&amp;label=Sonora&amp;color=DB61A2"/></a>
-<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;style=flat-square&amp;label=Dota%20Meta&amp;color=DB61A2"/></a>
-<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;style=flat-square&amp;label=People%20Playground%20RU&amp;color=DB61A2"/></a>
+<a href="https://github.com/Ruketsu/sonora/releases"><img alt="Sonora" src="https://img.shields.io/github/v/release/Ruketsu/sonora?include_prereleases&amp;style=flat-square&amp;label=Sonora&amp;color=C58CFF"/></a>
+<a href="https://github.com/Ruketsu/dota-meta/releases"><img alt="Dota Meta" src="https://img.shields.io/github/v/release/Ruketsu/dota-meta?include_prereleases&amp;style=flat-square&amp;label=Dota%20Meta&amp;color=C58CFF"/></a>
+<a href="https://github.com/Ruketsu/people-playground-ru/releases"><img alt="People Playground RU" src="https://img.shields.io/github/v/release/Ruketsu/people-playground-ru?include_prereleases&amp;style=flat-square&amp;label=People%20Playground%20RU&amp;color=C58CFF"/></a>
 
 </div>
 
 <picture><source media="(max-width: 600px)" srcset="side.ru.m.svg"><img src="side.ru.svg" width="100%" alt="Побочные задания: приватные проекты. MC Panel: панель Minecraft-сервера: моды, плагины, миры, бэкапы. RCON DT2: автосоздание лобби Dota 2 для турниров. TuneBox: плеер локальной музыки для Android. New Year Pack: новогодний ресурспак мобов для Minecraft"></picture>
 
-## 🏆 Достижения: статистика
-
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-classic.m.svg"><img src="https://raw.githubusercontent.com/Ruketsu/Ruketsu/output/cat-classic.svg" width="100%" alt="Пиксельный кот сбивает квадратики вкладов на GitHub"></picture>
-
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=DB61A2&amp;fire=DB61A2&amp;currStreakLabel=DB61A2" alt="Достижения: статистика"/>
+<img src="https://streak-stats.demolab.com?user=Ruketsu&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0d1117&amp;locale=ru&amp;ring=C58CFF&amp;fire=C58CFF&amp;currStreakLabel=C58CFF" alt="Достижения: статистика"/>
 
 </div>
 
